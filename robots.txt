@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://afscommercial.com.au/sitemap.xml
+Sitemap: https://afscommercial.tech/sitemap.xml

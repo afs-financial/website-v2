@@ -35,9 +35,9 @@
      Keep each message short enough to fit one line on a phone.
      ========================================================================== */
   var BAR_MESSAGES = [
-    'Every project, balanced daily <a href="daily-close/">Daily Close</a>',
+    'Every project, balanced daily <a href="auto-balance/">Auto-balance</a>',
     'Four Australian builders are piloting AFS',
-    'Founding Partners reserve your preferential pricing <a href="founding-partners/">Founding Partners</a>'
+    'Founding Partners reserve your preferential pricing <a href="pricing/">Founding Partners</a>'
   ];
   var BAR_SECONDS = 5;
 
@@ -54,77 +54,41 @@
      feature panel with a screenshot. Paths are from the site root.
      ========================================================================== */
   var NAV_ITEMS = [
-    { key: 'daily-close', label: 'Daily Close', href: 'daily-close/', highlight: true },
-    { key: 'founding-partners', label: 'Founding Partners', href: 'founding-partners/' },
-    {
-      key: 'products', label: 'Products', href: 'products/',
-      menu: {
-        groups: [
-          {
-            title: 'Project controls',
-            items: [
-              { label: 'Cost codes and budgets', href: 'products/#cost-codes', desc: 'Every project structured by cost code, with original and adjusted budgets.' },
-              { label: 'Commitments and subcontracts', href: 'products/#commitments', desc: 'Subcontracts and purchase orders committed against cost codes.' },
-              { label: 'Variations', href: 'products/#variations', desc: 'Variations tracked against the head contract and each subcontract.' },
-              { label: 'Forecast Final Cost', href: 'products/#forecast-final-cost', desc: 'Forecast final cost and cost to complete, line by line.' },
-              { label: 'Project Cost Control report', href: 'products/#project-cost-control', desc: 'Budget, commitments, forecast and variance by cost code.' },
-              { label: 'Progress claims (SOPA)', href: 'products/#progress-claims', desc: 'Progress claims in and out, under Security of Payment.' },
-              { label: 'Cashflow forecasting', href: 'products/#cashflow', desc: 'Cash forecast at project, entity and organisation level.' }
-            ]
-          },
-          {
-            title: 'Finance and accounting',
-            items: [
-              { label: 'AI accounts payable', href: 'products/#accounts-payable', status: 'live', desc: 'Invoices read, coded and matched to commitments by AI.' },
-              { label: 'Accounts receivable', href: 'products/#accounts-receivable', desc: 'Client invoicing and what is owed, by project.' },
-              { label: 'General ledger', href: 'products/#general-ledger', desc: 'One ledger, fed by every coded transaction.' },
-              { label: 'Retention and security', href: 'products/#retention', desc: 'Retention held and released, on both sides of the contract.' },
-              { label: 'GST, BAS and TPAR', href: 'products/#tax', desc: 'Tax reporting from the same coded data.' }
-            ]
-          }
-        ],
-        feature: {
-          img: 'assets/img/pcc.webp', title: 'Project Cost Control',
-          text: 'Every figure calculated the same way every time, and traced to its source.',
-          cta: 'Explore products', href: 'products/'
-        }
-      }
-    },
     {
       key: 'platform', label: 'Platform', href: 'platform/',
+      keys: ['platform', 'products', 'auto-balance', 'afs-core', 'project-administration'],
       menu: {
+        spotlight: {
+          label: 'Auto-balance', icon: 'balance', href: 'auto-balance/',
+          cta: 'See how it works'
+        },
         groups: [
           {
-            title: 'How AFS works',
+            title: 'AFS Core', href: 'afs-core/',
             items: [
-              { label: 'Deterministic core', href: 'platform/#core', status: 'live', desc: 'Coded logic, a full audit trail, the same answer every time.' },
-              { label: 'Automation by inference', href: 'platform/#automation', status: 'live', desc: 'AI does the processing inside the rules you configure.' },
-              { label: 'AI-built reporting', href: 'platform/#ai-reporting', status: 'dev', desc: 'Describe the report you need and AI builds it from live data.' },
-              { label: 'Agentic reporting automation', href: 'platform/#agentic-reporting', status: 'dev', desc: 'Agents assemble, check and send your reports on a schedule.' }
+              { label: 'Organisational Architecture', icon: 'org', href: 'afs-core/#organisational-architecture' },
+              { label: 'Entity Management', icon: 'entity', href: 'afs-core/#entity-management' },
+              { label: 'Bespoke Reporting', icon: 'custom', href: 'afs-core/#bespoke-reporting' },
+              { label: 'Aggregated Reporting', icon: 'aggregate', href: 'afs-core/#aggregated-reporting' }
             ]
           },
           {
-            title: 'Platform',
+            title: 'Project Administration', href: 'project-administration/',
             items: [
-              { label: 'Org, entity and project structure', href: 'platform/#structure', desc: 'Configured top down, reported bottom up.' },
-              { label: 'Delegations and approvals', href: 'platform/#delegations', desc: 'Your delegations of authority, applied to every approval.' },
-              { label: 'Reporting and analytics', href: 'platform/#reporting', desc: 'Reporting built in, not exported.' },
-              { label: 'Migration', href: 'platform/#migration', desc: 'Done for you, full history included.' },
-              { label: 'AFS Intelligence', href: 'platform/#intelligence', status: 'dev', desc: 'AI that works inside the rules your business sets.' }
+              { label: 'Project Cost Control', icon: 'clipboard', href: 'project-administration/#project-cost-control' },
+              { label: 'Revenue Management', icon: 'revenue', href: 'project-administration/#revenue' },
+              { label: 'Commitments &amp; Forecasting', icon: 'costs', href: 'project-administration/#costs' },
+              { label: 'Reporting', icon: 'chart', href: 'project-administration/#reporting' }
             ]
           }
-        ],
-        feature: {
-          img: 'assets/img/cashflow-org.webp', title: 'Organisation cashflow',
-          text: 'Every project and overhead rolled up to the whole business, from the same coded data.',
-          cta: 'See the platform', href: 'platform/'
-        }
+        ]
       }
     },
-    { key: 'resources',   label: 'Resources',   href: 'resources/' },
-    { key: 'pricing',     label: 'Pricing',     href: 'pricing/' }
+    { key: 'resources', label: 'Resources', href: 'resources/' },
+    { key: 'pricing',   label: 'Pricing',   href: 'pricing/' },
+    { key: 'about',     label: 'About',     href: 'about/' }
   ];
-  var MAILTO = 'mailto:hello@afscommercial.com.au?subject=Book%20a%20Demo&amp;body=Name%3A%0D%0ACompany%3A%0D%0ARole%3A%0D%0APhone%3A%0D%0APreferred%20time%3A%0D%0A';
+  var MAILTO = 'mailto:support@afscommercial.com.au?subject=Book%20a%20Demo&amp;body=Name%3A%0D%0ACompany%3A%0D%0ARole%3A%0D%0APhone%3A%0D%0APreferred%20time%3A%0D%0A';
 
   var ROOT = document.documentElement.getAttribute('data-root') || '';
   var PAGE = document.documentElement.getAttribute('data-page') || 'home';
@@ -134,6 +98,22 @@
   var home = ROOT || './';
 
   var STATUS = { live: 'Live', dev: 'In development' };
+
+  /* Line icons for menu tiles (24 x 24, drawn with the current text colour). */
+  var ICONS = {
+    balance:   'M12 3v18M7 21h10M5 7h14M12 5V3M2 14l3-7 3 7a3 3 0 0 1-6 0zM16 14l3-7 3 7a3 3 0 0 1-6 0z',
+    org:       'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',
+    entity:    'M4 21V6l8-3 8 3v15M2 21h20M10 21v-4h4v4M8 9h2M14 9h2M8 13h2M14 13h2',
+    aggregate: 'M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5',
+    clipboard: 'M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8 11h8M8 15h5',
+    revenue:   'M3 17l6-6 4 4 8-8M15 7h6v6',
+    costs:     'M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4',
+    chart:     'M4 20V11M10 20V4M16 20v-7M21 20H3',
+    custom:    'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4'
+  };
+  var icon = function (key) {
+    return ICONS[key] ? '<span class="mega__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="' + ICONS[key] + '"/></svg></span>' : '';
+  };
   var CHEVRON = '<svg class="nav__chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   var megaMenu = function (item) {
@@ -141,11 +121,14 @@
     var groups = m.groups.map(function (g) {
       var links = g.items.map(function (it) {
         var pill = it.status ? ' <span class="pill pill--' + it.status + '">' + STATUS[it.status] + '</span>' : '';
-        return '<li><a class="mega__link" href="' + ROOT + it.href + '">' +
-          '<span class="mega__title">' + it.label + pill + '</span>' +
-          '<span class="mega__desc">' + it.desc + '</span></a></li>';
+        return '<li><a class="mega__link" href="' + ROOT + it.href + '">' + icon(it.icon) +
+          '<span class="mega__text"><span class="mega__title">' + it.label + pill + '</span>' +
+          (it.desc ? '<span class="mega__desc">' + it.desc + '</span>' : '') + '</span></a></li>';
       }).join('');
-      return '<div class="mega__group"><p class="mega__h">' + g.title + '</p><ul>' + links + '</ul></div>';
+      var head = g.href
+        ? '<a class="mega__h" href="' + ROOT + g.href + '">' + g.title + '</a>'
+        : '<p class="mega__h">' + g.title + '</p>';
+      return '<div class="mega__group">' + head + '<ul>' + links + '</ul></div>';
     }).join('');
     var f = m.feature;
     var feature = f ? '<a class="mega__feature" href="' + ROOT + f.href + '">' +
@@ -153,13 +136,18 @@
       '<span class="mega__ftitle">' + f.title + '</span>' +
       '<span class="mega__ftext">' + f.text + '</span>' +
       '<span class="mega__fcta">' + f.cta + ' <span aria-hidden="true">&rarr;</span></span></a>' : '';
+    var sp = m.spotlight;
+    var spotlight = sp ? '<a class="mega__spot" href="' + ROOT + sp.href + '">' + icon(sp.icon) +
+      '<span class="mega__spot-text"><span class="mega__spot-title">' + sp.label + '</span>' +
+      (sp.desc ? '<span class="mega__spot-desc">' + sp.desc + '</span>' : '') + '</span>' +
+      '<span class="mega__spot-cta">' + sp.cta + ' <span aria-hidden="true">&rarr;</span></span></a>' : '';
     return '<div class="mega" id="menu-' + item.key + '"><div class="mega__inner">' +
-      '<div class="mega__groups" style="--cols:' + m.groups.length + '">' + groups + '</div>' + feature + '</div></div>';
+      '<div class="mega__groups" style="--cols:' + m.groups.length + '">' + spotlight + groups + '</div>' + feature + '</div></div>';
   };
 
   var navLinks = NAV_ITEMS.map(function (item) {
     if (item.menu) {
-      var curCls = item.key === PAGE ? ' is-current' : '';
+      var curCls = (item.keys || [item.key]).indexOf(PAGE) !== -1 ? ' is-current' : '';
       return '<div class="nav__item">' +
         '<button class="nav__trigger' + curCls + '" type="button" aria-expanded="false" aria-controls="menu-' + item.key + '">' +
         item.label + CHEVRON + '</button>' + megaMenu(item) + '</div>';
@@ -186,7 +174,7 @@
           '<span class="wordmark-sub">Project Financial Software</span></a>' +
         '</div>' +
         '<button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>' +
-        '<nav class="nav__links" id="primary-nav" aria-label="Primary">' + navLinks + bookBtn() + '</nav>' +
+        '<nav class="nav__links" id="primary-nav" aria-label="Primary">' + navLinks + '<a class="nav__login" href="' + ROOT + 'login/">Log in</a>' + bookBtn() + '</nav>' +
         '<div class="nav__cta">' + bookBtn() + '</div>' +
       '</div></header>';
   }
@@ -205,7 +193,6 @@
           '</div>' +
           '<div><h2 class="footer__h">Explore</h2><ul class="footer__list">' + footLinks + '</ul></div>' +
           '<div><h2 class="footer__h">Contact</h2><ul class="footer__list">' +
-            '<li><a href="mailto:hello@afscommercial.com.au">hello@afscommercial.com.au</a></li>' +
             '<li><a href="mailto:support@afscommercial.com.au">support@afscommercial.com.au</a></li>' +
             '<li><a data-book href="' + MAILTO + '">Book a Demo</a></li>' +
             '<li><span>Australian owned and operated</span></li>' +
@@ -304,6 +291,23 @@
     });
   });
 
+  /* Auto-balance tile: tilts towards the pointer and lights up beneath it. */
+  document.querySelectorAll('.mega__spot').forEach(function (spot) {
+    if (reduced) { return; }
+    spot.addEventListener('mousemove', function (e) {
+      var r = spot.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width;
+      var y = (e.clientY - r.top) / r.height;
+      spot.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      spot.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      spot.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
+      spot.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+    });
+    spot.addEventListener('mouseleave', function () {
+      ['--mx', '--my', '--rx', '--ry'].forEach(function (v) { spot.style.removeProperty(v); });
+    });
+  });
+
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') { return; }
     var open = menuItems.filter(function (it) { return it.classList.contains('is-open'); })[0];
@@ -398,6 +402,54 @@
       window.setTimeout(function () { prev.classList.remove('is-prev'); }, 950);
     }, 4500);
   }
+
+  /* ------------------------------------------- Accounting system ticker */
+  /* Rolls through the accounting systems AFS connects to, then the AFS ledger.
+     On the AFS turn the box switches to full AFS branding. */
+  var ledger = document.querySelector('.ledger');
+  if (ledger) {
+    var tItems = Array.prototype.slice.call(ledger.querySelectorAll('.atick__item'));
+    var tIndex = 0;
+    window.setInterval(function () {
+      if (document.hidden) { return; }
+      var cur = tItems[tIndex];
+      tIndex = (tIndex + 1) % tItems.length;
+      var nxt = tItems[tIndex];
+      nxt.classList.add('no-anim');
+      nxt.classList.remove('is-leaving', 'is-current');
+      void nxt.offsetHeight;
+      nxt.classList.remove('no-anim');
+      cur.classList.remove('is-current');
+      cur.classList.add('is-leaving');
+      nxt.classList.add('is-current');
+      ledger.classList.toggle('is-afs', nxt.hasAttribute('data-afs'));
+    }, reduced ? 3600 : 2400);
+  }
+
+  /* --------------------------------------------------------------- Folder tabs */
+  document.querySelectorAll('.ftabs').forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('.ftab'));
+    var select = function (tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) { panel.hidden = !on; }
+      });
+      if (focus) { tab.focus(); }
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+        }
+      });
+    });
+  });
 
   /* ------------------------------------------------------ Platform layer stack */
   /* Hovering, clicking or tabbing to a slab shows that layer's text. */
