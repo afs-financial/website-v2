@@ -4,4 +4,7 @@
   <url><loc>https://afscommercial.tech/afs-core/</loc><priority>0.8</priority></url>
   <url><loc>https://afscommercial.tech/project-administration/</loc><priority>0.8</priority></url>
   <url><loc>https://afscommercial.tech/about/</loc><priority>0.6</priority></url>
+  <url><loc>https://afscommercial.tech/auto-balance/</loc><priority>0.8</priority></url>
+  <url><loc>https://afscommercial.tech/pricing/</loc><priority>0.6</priority></url>
+  <url><loc>https://afscommercial.tech/privacy/</loc><priority>0.3</priority></url>
 </urlset>

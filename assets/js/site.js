@@ -55,7 +55,7 @@
      ========================================================================== */
   var NAV_ITEMS = [
     {
-      key: 'platform', label: 'Platform', href: 'platform/',
+      key: 'platform', label: 'Platform', href: 'afs-core/',
       keys: ['platform', 'products', 'auto-balance', 'afs-core', 'project-administration'],
       menu: {
         spotlight: {
@@ -181,8 +181,13 @@
 
   var footerSlot = document.querySelector('[data-site-footer]');
   if (footerSlot) {
-    var footLinks = NAV_ITEMS.map(function (item) {
-      return '<li><a href="' + ROOT + item.href + '">' + item.label + '</a></li>';
+    /* Footer links: the real pages, rather than the nav groupings */
+    var FOOT_LINKS = [
+      ['Auto-balance', 'auto-balance/'], ['AFS Core', 'afs-core/'], ['Project Administration', 'project-administration/'],
+      ['Founding Partners', 'pricing/'], ['Resources', 'resources/'], ['About', 'about/']
+    ];
+    var footLinks = FOOT_LINKS.map(function (l) {
+      return '<li><a href="' + ROOT + l[1] + '">' + l[0] + '</a></li>';
     }).join('');
     footerSlot.outerHTML =
       '<footer class="footer"><div class="shell">' +

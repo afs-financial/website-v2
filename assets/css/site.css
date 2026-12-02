@@ -1287,3 +1287,13 @@ a.mega__h:hover,a.mega__h:focus-visible{z-index:2;color:var(--ink);background:va
 .res-soon{display:inline-block;margin-top:.85rem;font-family:var(--pjs);font-weight:700;font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate-500);background:var(--white);border:1px solid var(--slate-200);border-radius:4px;padding:.3rem .55rem}
 @media (max-width:1000px){.res-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.res-grid{grid-template-columns:1fr}}
+
+/* ---------- Privacy and other long-form pages ---------- */
+.legal{max-width:760px}
+.legal p,.legal li{font-family:var(--dm);font-size:1.0625rem;line-height:1.7;color:var(--slate-500)}
+.legal p + p,.legal ul + p,.legal p + ul{margin-top:1rem}
+.legal__h{font-family:var(--pjs);font-weight:700;font-size:clamp(1.25rem,2vw,1.4rem);letter-spacing:-.01em;color:var(--navy-800);margin:2.5rem 0 .85rem}
+.legal__h:first-child{margin-top:0}
+.legal__list{display:grid;gap:.6rem;padding-left:1.25rem;list-style:disc}
+.legal__list li::marker{color:var(--blue-400)}
+.legal strong{font-weight:700;color:inherit}
