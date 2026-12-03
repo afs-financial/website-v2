@@ -84,6 +84,7 @@
         ]
       }
     },
+    { key: 'consulting', label: 'Consulting', href: 'consulting/' },
     { key: 'resources', label: 'Resources', href: 'resources/' },
     { key: 'pricing',   label: 'Pricing',   href: 'pricing/' },
     { key: 'about',     label: 'About',     href: 'about/' }
@@ -184,7 +185,7 @@
     /* Footer links: the real pages, rather than the nav groupings */
     var FOOT_LINKS = [
       ['Auto-balance', 'auto-balance/'], ['AFS Core', 'afs-core/'], ['Project Administration', 'project-administration/'],
-      ['Founding Partners', 'pricing/'], ['Resources', 'resources/'], ['About', 'about/']
+      ['AFS Consulting', 'consulting/'], ['Founding Partners', 'pricing/'], ['Resources', 'resources/'], ['About', 'about/']
     ];
     var footLinks = FOOT_LINKS.map(function (l) {
       return '<li><a href="' + ROOT + l[1] + '">' + l[0] + '</a></li>';
