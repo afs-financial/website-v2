@@ -121,3 +121,7 @@ both the bubble on the home page and the Pricing page, so change it once.
   buttons show a short note until it is set.
 - Log in goes straight to the UAT address, set in the header block of `site.js`.
 - Styles for the table, bubble and new pages are in `assets/css/plans.css`.
+
+## The Small Works house
+
+`assets/js/house.js` draws the renovation at the top of the Small Works page. The stages, timing and costs are in the `STAGES` list at the top of the file. `assets/js/three.min.js` is the three.js library (MIT licence, version 0.170, cut down to the parts used) and is only loaded on that page.

@@ -25,19 +25,19 @@
   <div class="shell">
     <div class="hero__copy">
       <p class="hero__eyebrow">Small Works</p>
-      <h1 class="h-display">Know what it will cost<br> before it’s finished.</h1>
-      <div class="hero__sub"><p>Renovating, extending or running a small job? Small Works keeps your budget, quotes and invoices in one place and tells you where the job will end up. It’s free.</p></div>
+      <h1 class="h-display">You run the project.<br> We’ll look after<br> the numbers.</h1>
+      <div class="hero__sub"><p>Renovating, extending or running a one-off project? Forecasting costs probably isn’t your day job, and it doesn’t need to be. AFS guides you and automates the admin, so you can focus on getting the project done.</p><p>We connect each step, and you learn as you approve them. The result is a balanced forecast final cost: what your project will cost by the end, with everything counted.</p></div>
       <div class="btn-row"><a data-cta-hero class="btn btn--primary" href="#waitlist">Waitlist</a><a class="btn btn--ghost" href="#example">Try the example</a></div>
     </div>
   </div>
-  <div class="swcard" role="group" aria-label="Example cost summary for a made-up renovation">
-    <p class="swcard__t">Banksia Street renovation</p>
-    <p class="swcard__l">What it will cost by the end</p>
-    <p class="swcard__n">$285,700</p>
-    <div class="swcard__bar"><i style="width:39.1%"></i><i style="width:35.4%"></i></div>
-    <ul><li><b>$113,370</b><span>invoiced so far</span></li><li><b>$102,680</b><span>agreed, still to come</span></li><li><b>$290,000</b><span>budget</span></li></ul>
-    <p class="swcard__ok"><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span>$4,300 under budget</p>
-    <p class="swcard__x">Made-up project, excluding GST</p>
+  <div class="house" data-house role="group" aria-label="A made-up house renovation building itself in six stages, with its cost">
+    <div class="house__view"><canvas aria-hidden="true"></canvas></div>
+    <div class="house__read">
+      <div class="house__top"><b data-h-stage>Before you start</b><button type="button" data-h-again>Build it again</button></div>
+      <div class="house__bar"><i data-h-bar></i></div>
+      <dl><div><dt>Cost so far</dt><dd data-h-cost>$0</dd></div><div><dt>Forecast final cost</dt><dd data-h-ffc>$285,700</dd></div></dl>
+      <p class="house__note"><span data-h-note>Budget $290,000</span><span>Made-up project, excluding GST</span></p>
+    </div>
   </div>
 </section>
 <section class="section section--light section--pt-tight section--pb-tight" id="fundamentals">
@@ -92,5 +92,7 @@
 <div data-site-footer></div>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/small-works.js"></script>
+<script src="../assets/js/three.min.js" defer></script>
+<script src="../assets/js/house.js" defer></script>
 </body>
 </html>
