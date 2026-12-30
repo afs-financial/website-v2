@@ -204,3 +204,4 @@
   .ptable tbody .d1 > th{padding-left:.6rem}.ptable tbody .d2 > th{padding-left:1.1rem}
 }
 @media (max-width:640px){.ptable tbody td{padding-inline:.1rem;overflow-wrap:normal}}
+@media (max-width:640px){.ptable th:first-child{width:28%}.bubble__body{padding:0 .6rem}}
