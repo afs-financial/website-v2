@@ -126,7 +126,7 @@
   block(2.5, 2, 3.2, M.wall, 1.27, 0.1, -1.2, { until: t1 + 0.7, gone: 0.9, grow: 'y' });
   var lean = block(2.9, 0.1, 3.6, M.roofOld, 1.3, 2.2, -1.2, { until: t1 + 0.1, gone: 0.8, lift: 3.2, spin: 0.9 }); lean.rotation.z = -0.1; parts[parts.length - 1].r = lean.rotation.clone();
   var skip = new G.Group(); [[1.9, 0.75, 0.07, 0, 0.42, 0.52], [1.9, 0.75, 0.07, 0, 0.42, -0.52], [0.07, 0.75, 1.1, 0.95, 0.42, 0], [0.07, 0.75, 1.1, -0.95, 0.42, 0], [1.9, 0.07, 1.1, 0, 0.08, 0]].forEach(function (b) { var o = new G.Mesh(B(b[0], b[1], b[2]), M.skip); o.position.set(b[3], b[4], b[5]); o.castShadow = true; skip.add(o); });
-  skip.position.set(5.2, 0, 3.4); skip.rotation.y = 0.35; house.add(skip); arrive(skip, { at: t1 - 0.5, for: 0.7, y: 3, until: STAGES[5][1], gone: 0.8, lift: 4 });
+  skip.position.set(5.2, 0, 3.4); skip.rotation.y = 0.35; house.add(skip); arrive(skip, { at: t1 - 0.5, for: 0.7, y: 3, until: STAGES[5][1], gone: 0.001 });
   for (var i = 0; i < 9; i++) { var rb = new G.Mesh(new G.IcosahedronGeometry(0.17 + (i % 3) * 0.05, 0), M.rubble); rb.position.set(-0.62 + (i % 5) * 0.31, 0.62 + (i % 2) * 0.12, -0.25 + (i % 3) * 0.24); rb.castShadow = true; skip.add(rb); parts.push({ o: rb, h: { at: t1 + 0.5 + i * 0.13, for: 0.45, y: 2.2, grow: 'all' }, p: rb.position.clone(), s: rb.scale.clone(), r: rb.rotation.clone() }); }
 
   /* ---- 2. slab and frame: x 0 to 5, z -3.4 to 0.8. Low at the back, high at the front ---- */
