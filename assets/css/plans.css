@@ -253,3 +253,14 @@
   .bubble__x{top:-30px;right:-30px;width:84px;height:84px;border-width:5px}
   .bubble__x svg{width:38px;height:38px}
 }
+
+/* Smaller text in the popup */
+@media (min-width:900px){
+  .bubble{--row:clamp(19px,calc((100dvh - 200px) / 31),36px)}
+  .bubble__head h2{font-size:1.0625rem}
+  .bubble .ptable thead a{font-size:.875rem}
+  .bubble .ptable tbody th,.bubble .ptable tbody td{font-size:clamp(.75rem,calc(var(--row) * .42),.875rem)}
+  .bubble .ptable .tick{width:clamp(15px,calc(var(--row) * .62),20px);height:clamp(15px,calc(var(--row) * .62),20px)}
+  .bubble .ptable .tick svg{width:62%;height:62%}
+  .bubble__foot .fine{font-size:.6875rem}
+}
