@@ -646,13 +646,17 @@
     ] }
   ];
   var FINE = '<p class="fine">Prices exclude GST.</p><p class="fine">* A connection fee applies, to cover setting up and maintaining the connection.</p>';
-  /* Small Works waitlist. WAITLIST_URL takes a form's address. While it is empty,
-     the link opens an email with the questions filled in. Set WAITLIST to false
-     once Small Works is open. */
+  /* Small Works waitlist. The button under the Small Works heading goes to the
+     waitlist section on the Small Works page. The button there uses WAITLIST_URL
+     (a form's address). While that is empty, it opens an email with the questions
+     filled in. When Small Works opens, set WAITLIST to false and reword that page. */
   var WAITLIST = true;
   var WAITLIST_URL = '';
-  var WAITLIST_MAIL = 'mailto:support@afscommercial.com.au?subject=Small%20Works%20waitlist&amp;body=Please%20add%20me%20to%20the%20Small%20Works%20waitlist.%0D%0A%0D%0AName%3A%0D%0AWhat%20I%20am%20building%3A%0D%0ARough%20budget%3A%0D%0AWhen%20I%20start%3A%0D%0A';
-  var NOTE = !WAITLIST ? '' : '<p class="prodnote"><span><b>Small Works</b> is still in production.</span> <a data-waitlist href="' + (WAITLIST_URL || WAITLIST_MAIL) + '"' + (WAITLIST_URL ? ' target="_blank" rel="noopener"' : '') + '>Join the waitlist</a></p>';
+  var WAITLIST_MAIL = 'mailto:support@afscommercial.com.au?subject=Small%20Works%20waitlist&body=Please%20add%20me%20to%20the%20Small%20Works%20waitlist.%0D%0A%0D%0AName%3A%0D%0AWhat%20I%20am%20building%3A%0D%0ARough%20budget%3A%0D%0AWhen%20I%20start%3A%0D%0A';
+  document.querySelectorAll('[data-waitlist]').forEach(function (a) {
+    a.href = WAITLIST_URL || WAITLIST_MAIL;
+    if (WAITLIST_URL) { a.target = '_blank'; a.rel = 'noopener'; }
+  });
   var TICK = '<span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg><span class="sr">Included</span></span>';
   var planCell = function (v, dev) {
     if (dev && SHOW_DEV && (v === true || v === '*')) { return '<span class="lim">In development</span>'; }
@@ -673,7 +677,7 @@
   };
   var planTable = function () {
     return '<table class="ptable"><thead><tr><th scope="col"><span class="sr">Feature</span></th>' + PLANS.map(function (p) {
-      return '<th scope="col"><a href="' + ROOT + p.key + '/">' + p.name + '</a></th>';
+      return '<th scope="col"><a href="' + ROOT + p.key + '/">' + p.name + '</a>' + (WAITLIST && p.key === 'small-works' ? '<a class="waitbtn" href="' + ROOT + 'small-works/#waitlist">Waitlist</a>' : '') + '</th>';
     }).join('') + '</tr></thead><tbody>' + planRows(PLAN_ROWS, 0, '') + '</tbody></table>';
   };
   /* A row shows when every row above it in its section is open */
@@ -698,7 +702,7 @@
     });
     draw();
   };
-  document.querySelectorAll('[data-plan-table]').forEach(function (el) { el.innerHTML = NOTE + planTable() + FINE; wirePlanTable(el); });
+  document.querySelectorAll('[data-plan-table]').forEach(function (el) { el.innerHTML = planTable() + FINE; wirePlanTable(el); });
 
   /* The welcome bubble. It opens on the home page once a visit. Closing it
      draws it into Pricing in the menu, which is always lit. That it has been
@@ -717,7 +721,7 @@
     var bubble = document.createElement('dialog');
     bubble.className = 'bubble';
     bubble.setAttribute('aria-labelledby', 'bubble-title');
-    bubble.innerHTML = '<div class="bubble__head"><h2 id="bubble-title">Which AFS suits you?</h2>' + NOTE +
+    bubble.innerHTML = '<div class="bubble__head"><h2 id="bubble-title">Which AFS suits you?</h2>' +
       '<button class="bubble__x" type="button" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>' +
       '<div class="bubble__body">' + planTable() + '</div>' +
       '<div class="bubble__foot">' + FINE + '</div>';
@@ -752,7 +756,7 @@
     bubble.querySelector('.bubble__x').addEventListener('click', closeBubble);
     bubble.addEventListener('cancel', function (e) { e.preventDefault(); closeBubble(); });
     bubble.addEventListener('click', function (e) { if (e.target === bubble) { closeBubble(); } });
-    bubble.querySelectorAll('a:not([data-waitlist])').forEach(function (a) {
+    bubble.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
         try { window.sessionStorage.setItem(SEEN, '1'); } catch (e) { /* storage off */ }
         bubble.close(); lightPricing(false);
