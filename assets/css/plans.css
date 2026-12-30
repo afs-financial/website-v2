@@ -269,3 +269,11 @@
 @media (min-width:900px){
   .bubble{--row:clamp(19px,calc((86dvh - 152px) / 31),34px);width:min(1100px,82vw);height:86dvh;margin:auto}
 }
+
+/* More white space between the table and the edge of the popup */
+@media (min-width:900px){
+  .bubble{--side:clamp(3.5rem,6.5vw,5.5rem);--row:clamp(19px,calc((86dvh - 178px) / 31),34px)}
+  .bubble__head{padding:1.6rem var(--side) .35rem}
+  .bubble__body{padding:0 var(--side)}
+  .bubble__foot{margin-inline:var(--side);padding:.7rem 0 1.3rem}
+}
