@@ -576,11 +576,13 @@
     { key: 'enterprise', name: 'Enterprise' }
   ];
   var PLAN_ROWS = [
-    { t: 'Cost', v: ['<b>Free</b><small>one project</small>', '<b>$99</b><small>a month and up</small>', '<b>$2,100</b><small>a seat a year</small>'], cls: 'is-cost' },
+    { t: 'Cost', v: ['<b>Free</b>', 'From $99 a month', '$2,100 a seat a year'], cls: 'is-cost' },
     { t: 'Best for', v: ['Renovations and small jobs', 'Growing builders and trades', 'Larger companies and groups'] },
     { t: 'Live projects', v: ['1', 'Up to 10', 'Unlimited'] },
     { t: 'Project size', v: ['Up to $500,000', 'Up to $5M each', 'Unlimited'] },
     { t: 'Companies', v: ['1', '1', 'Unlimited'] },
+    { t: 'Vendor Management', v: ALL },
+    { t: 'Customer Management', v: PAID },
     { t: 'Project Forecasting', v: ALL, kids: [
       { t: 'Budget', v: ALL },
       { t: 'Budget variations', v: ALL },
@@ -616,7 +618,7 @@
       { t: 'Payment reconciliation', v: ALL },
       { t: 'Retention administration', v: ALL }
     ] },
-    { t: 'AI', fixed: true, kids: [
+    { t: 'AI', open: true, kids: [
       { t: 'AI functionality control', v: ALL },
       { t: 'AFS connected AI (usage charges)', v: PAID },
       { t: 'User connected AI', v: [true, '*', '*'], dev: true }
@@ -631,8 +633,6 @@
       ] },
       { t: 'In-system accounting', v: [false, false, true] }
     ] },
-    { t: 'Vendor Management', v: ALL },
-    { t: 'Customer Management', v: PAID },
     { t: 'Reporting', v: ['Partial', true, true], open: true, kids: [
       { t: 'Bespoke reporting dashboard', v: ['Limited', true, true], dev: true },
       { t: 'Project cashflow', v: ALL },

@@ -206,14 +206,4 @@
 @media (max-width:640px){.ptable tbody td{padding-inline:.1rem;overflow-wrap:normal}}
 @media (max-width:640px){.ptable th:first-child{width:28%}.bubble__body{padding:0 .6rem}}
 
-/* Cost: the row people look for first */
-.ptable .is-cost > *,.ptable--page .ptable .is-cost > *{background:var(--blue-50);padding-block:.7rem;border-bottom:1px solid var(--blue-200)}
-.ptable tbody .is-cost > th{padding-left:.75rem;font-family:var(--pjs);font-weight:700;font-size:1rem;color:var(--navy-800)}
-.ptable .is-cost td .lim{display:block;line-height:1.15}
-.ptable .is-cost td b{display:block;font-family:var(--pjs);font-weight:800;font-size:1.625rem;letter-spacing:-.03em;color:var(--blue-500)}
-.ptable .is-cost td small{display:block;margin-top:.15rem;font-size:.8125rem;font-weight:500;color:var(--slate-700)}
-@media (max-width:640px){
-  .ptable tbody .is-cost > th{padding-left:.4rem;font-size:.8125rem}
-  .ptable .is-cost td b{font-size:1.125rem}.ptable .is-cost td small{font-size:.6875rem}
-}
 @media (max-width:640px){.ptable tbody th{padding-right:.2rem;overflow-wrap:normal}.ptable tbody .d1 > th{padding-left:.4rem}.ptable tbody .d2 > th{padding-left:.7rem}}
