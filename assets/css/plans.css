@@ -223,3 +223,6 @@
 .brief h3{font-family:var(--pjs);font-weight:700;font-size:1.25rem;letter-spacing:-.015em;color:var(--navy-800);margin-bottom:.4rem}
 .brief p{font-size:1.0625rem;color:var(--slate-700);max-width:none;margin-inline:auto;text-wrap:balance}
 @media (max-width:760px){.brief{grid-template-columns:1fr;gap:1.75rem}}
+.ways .way{background:var(--blue-100)}
+.ways .way h3 span{color:var(--blue-500)}
+.ways .way h3 small{color:var(--slate-700)}
