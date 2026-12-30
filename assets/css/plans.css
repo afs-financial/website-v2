@@ -207,3 +207,12 @@
 @media (max-width:640px){.ptable th:first-child{width:28%}.bubble__body{padding:0 .6rem}}
 
 @media (max-width:640px){.ptable tbody th{padding-right:.2rem;overflow-wrap:normal}.ptable tbody .d1 > th{padding-left:.4rem}.ptable tbody .d2 > th{padding-left:.7rem}}
+
+/* Home page: the three plan boxes */
+.ways{margin-top:0}
+.ways .way{align-items:center;text-align:center;padding-block:clamp(1.75rem,3.4vw,2.75rem)}
+.ways .way h3{font-size:1.75rem;font-weight:800;line-height:1.2;letter-spacing:-.03em}
+.ways .way h3 span{display:block}
+.ways .way h3 small{font-size:1rem;font-weight:700;letter-spacing:-.01em}
+.ways .way p{max-width:none;margin-inline:auto;text-wrap:balance}
+.ways .way p span{white-space:nowrap}
