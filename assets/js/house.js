@@ -74,7 +74,7 @@
     var o = new G.Mesh(g, m); o.position.set(x, y, z); o.castShadow = !m.transparent; o.receiveShadow = true; house.add(o); if (how) { arrive(o, how); } return o;
   };
   /* how: at, for, y (drop from), x, z, grow ('y' or 'all'), until (leaves) */
-  var arrive = function (o, how) { parts.push({ o: o, h: how, p: o.position.clone(), s: o.scale.clone(), r: o.rotation.clone() }); return o; };
+  var arrive = function (o, how) { o.userData.tag = how.until !== undefined ? 'demo' : 'new'; parts.push({ o: o, h: how, p: o.position.clone(), s: o.scale.clone(), r: o.rotation.clone() }); return o; };
   var B = function (w, h, d) { return new G.BoxGeometry(w, h, d); };
   var block = function (w, h, d, m, x, y, z, how) { return add(B(w, h, d), m, x, y + h / 2, z, how); };
   /* a wall drawn flat, with holes, then stood up. holes: [left, bottom, width, height] */
@@ -177,13 +177,55 @@
   tree(6.1, -2.9, 1.15, M.leaf2, { at: t6 + 1.3, for: 0.8, grow: 'all' }); tree(6.2, 1.6, 0.75, M.leaf, { at: t6 + 1.6, for: 0.8, grow: 'all' });
   [[-0.3, 3.15], [-1.1, 3.2], [-1.7, 3.1], [0, 3.9], [5.7, -0.9], [5.6, 0]].forEach(function (p, j) { add(new G.IcosahedronGeometry(0.27 + (j % 3) * 0.05, 1), j % 2 ? M.leaf : M.leaf2, p[0], 0.2, p[1], { at: t6 + 1.7 + j * 0.08, for: 0.5, grow: 'all' }); });
 
+  /* The house is drawn as a blueprint. Put data-look="colour" on the house's div
+     for the full colour version. */
+  /* ---- blueprint look: existing in pale lines, demolition dashed, new work in white ---- */
+  var look = box.getAttribute('data-look') === 'colour' ? 'colour' : 'blueprint', print = null;
+  skip.userData.tag = 'new';
+  var makePrint = function () {
+    var L = {
+      old: new G.LineBasicMaterial({ color: 0x5f9ede }), demo: new G.LineDashedMaterial({ color: 0x9cc9f7, dashSize: 0.16, gapSize: 0.12 }), 'new': new G.LineBasicMaterial({ color: 0xffffff }),
+      garden: new G.LineBasicMaterial({ color: 0x4a9aee, transparent: true, opacity: 0.55 }), ground: new G.LineBasicMaterial({ color: 0x7ab6f5, transparent: true, opacity: 0.24 }), dim: new G.LineBasicMaterial({ color: 0x7ab6f5 })
+    };
+    var F = function (c, o) { return new G.MeshStandardMaterial(Object.assign({ color: c, roughness: 1, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 1.5 }, o || {})); };
+    var fill = { old: F(0x0b2c5e), demo: F(0x0c2649, { transparent: true, opacity: 0.35, depthWrite: false }), 'new': F(0x174a8c), garden: F(0x0d2a52), ground: F(0x08275a), glass: F(0x4a9aee, { transparent: true, opacity: 0.2, depthWrite: false }), pane: F(0x0f3363, { emissive: 0x4a9aee, emissiveIntensity: 0 }) };
+    var meshes = []; house.traverse(function (o) { if (o.isMesh) { meshes.push(o); } });
+    var kept = meshes.map(function (o) {
+      var tag = 'old', q = o; while (q && q !== house) { if (q.userData.tag) { tag = q.userData.tag; } q = q.parent; }
+      if (o.material === M.leaf || o.material === M.leaf2 || o.material === M.trunk && !o.geometry.parameters.width) { tag = 'garden'; }
+      if (o.material === M.grass || o.material === M.soil || o.material === M.path) { tag = 'ground'; }
+      var e = new G.LineSegments(new G.EdgesGeometry(o.geometry, 20), L[tag]); if (tag === 'demo') { e.computeLineDistances(); } o.add(e);
+      return { o: o, m: o.material, f: o.material === M.glass ? fill.glass : o.material === M.glassMain ? fill.pane : fill[tag], e: e };
+    });
+    /* the drawing sheet: a one metre grid, dimensions and labels */
+    var sheet = new G.Group(), pts = [], line = function (list, m) { var g = new G.BufferGeometry(); g.setAttribute('position', new G.Float32BufferAttribute(list, 3)); var o = new G.LineSegments(g, m); return o; };
+    for (var a = -5; a <= 6; a++) { pts.push(a, 0.01, -4.3, a, 0.01, 4.9); } for (a = -4; a <= 4; a++) { pts.push(-5.5, 0.01, a, 6.9, 0.01, a); }
+    sheet.add(line(pts, L.ground)); house.add(sheet);
+    var note = function (text, x, y, z, size, colour) {
+      var c = document.createElement('canvas'), k = c.getContext('2d'), font = '600 44px "Plus Jakarta Sans", sans-serif'; k.font = font; c.width = Math.ceil(k.measureText(text).width) + 24; c.height = 64;
+      k.font = font; k.fillStyle = colour; k.textBaseline = 'middle'; k.fillText(text, 12, 34); var tx = new G.CanvasTexture(c); tx.colorSpace = G.SRGBColorSpace;
+      var o = new G.Sprite(new G.SpriteMaterial({ map: tx, transparent: true, depthTest: false })); o.scale.set(size * c.width / 64, size, 1); o.position.set(x, y, z); return o;
+    };
+    var dims = new G.Group(), u = 0.13;
+    dims.add(line([0, 0.03, 4.45, 5, 0.03, 4.45, 0, 0.03, 4.15, 0, 0.03, 4.75, 5, 0.03, 4.15, 5, 0.03, 4.75, -u, 0.03, 4.45 + u, u, 0.03, 4.45 - u, 5 - u, 0.03, 4.45 + u, 5 + u, 0.03, 4.45 - u,
+      6.6, 0.03, -3.4, 6.6, 0.03, 0.8, 6.3, 0.03, -3.4, 6.85, 0.03, -3.4, 6.3, 0.03, 0.8, 6.85, 0.03, 0.8, 6.6 - u, 0.03, -3.4 + u, 6.6 + u, 0.03, -3.4 - u, 6.6 - u, 0.03, 0.8 + u, 6.6 + u, 0.03, 0.8 - u], L.dim));
+    dims.add(note('5,000', 2.5, 0.05, 5.0, 0.5, '#B3D4FA')); dims.add(note('4,200', 7.25, 0.05, -1.3, 0.5, '#B3D4FA')); house.add(dims);
+    var tags = [note('EXISTING', X0 + W / 2, base + H + R + 0.75, Z1 + 0.6, 0.5, '#7AB6F5'), note('NEW', 4.3, base + HF + 1.75, -1.2, 0.5, '#FFFFFF')]; tags.forEach(function (o) { house.add(o); });
+    return { kept: kept, L: L, fill: fill, extra: [sheet, dims].concat(tags), dims: dims, tags: tags };
+  };
+  var setLook = function (name) {
+    look = name; var on = name === 'blueprint'; if (on && !print) { print = makePrint(); }
+    if (print) { print.kept.forEach(function (k) { k.o.material = on ? k.f : k.m; k.e.visible = on; }); print.extra.forEach(function (o) { o.visible = on; }); }
+    box.setAttribute('data-look', name); pose(T); paintFrame();
+  };
+
   /* ---- where everything is at time T ---- */
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var land = function (v) { var c = 1.4; v = v - 1; return 1 + (c + 1) * v * v * v + c * v * v; };
   var ease = function (v) { return v * v * (3 - 2 * v); };
   var oldWall = new G.Color(0xe6d7b4), newWall = new G.Color(0xf6f9fc), raw = new G.Color(0xcfd9e2), oldRoof = new G.Color(0xa06a55), newRoof = new G.Color(0x2f4866), oldDoor = new G.Color(0x7d8a6a), newDoor = new G.Color(0xf2b134);
   var pose = function (T) {
-    renderer.shadowMap.needsUpdate = true;
+    renderer.shadowMap.needsUpdate = true; sun.castShadow = look !== 'blueprint'; sun.color.set(look === 'blueprint' ? 0xbfdcff : 0xfff1dc);
     parts.forEach(function (q) {
       var h = q.h, o = q.o, a = h.at === undefined ? 1 : clamp((T - h.at) / h.for), b = h.until === undefined ? 0 : ease(clamp((T - h.until) / h.gone));
       o.visible = a > 0 && b < 1; if (!o.visible) { return; }
@@ -198,9 +240,16 @@
     var paint = ease(clamp((T - t5 - 0.3) / 1.5));
     M.wall.color.lerpColors(oldWall, newWall, paint); M.wallNew.color.lerpColors(raw, newWall, paint); M.door.color.lerpColors(oldDoor, newDoor, paint);
     M.roofOld.color.lerpColors(oldRoof, newRoof, ease(clamp((T - t3 - 1) / 1.2)));
-    var on = ease(clamp((T - t4 - 1.8) / 0.8)); glow.intensity = 20 * on; glow.visible = on > 0; M.lamp.emissiveIntensity = 2.4 * on; M.glassMain.emissiveIntensity = 0.55 * ease(clamp((T - t6 - 2.2) / 1));
+    var on = ease(clamp((T - t4 - 1.8) / 0.8)); glow.intensity = 20 * on; glow.visible = on > 0 && look !== 'blueprint'; M.lamp.emissiveIntensity = 2.4 * on; M.glassMain.emissiveIntensity = 0.55 * ease(clamp((T - t6 - 2.2) / 1));
+    if (look === 'blueprint' && print) {
+      print.L.old.color.lerpColors(paleLine, whiteLine, paint * 0.85); print.fill.old.color.lerpColors(paleFill, newFill, paint);
+      print.fill.pane.emissiveIntensity = 0.9 * ease(clamp((T - t6 - 2.2) / 1));
+      print.dims.visible = T > t2 + 0.6; print.tags[1].visible = T > t2 + 1.6;
+      var out = 1 - ease(clamp((T - t6 - 2) / 1)); print.tags.forEach(function (o) { o.material.opacity = out; });
+    }
     readout(T);
   };
+  var paleLine = new G.Color(0x5f9ede), whiteLine = new G.Color(0xffffff), paleFill = new G.Color(0x0b2c5e), newFill = new G.Color(0x174a8c);
 
   /* ---- view: turns slowly, or drag it round ---- */
   var turn = 0, spin = 0, drag = null, T = still ? END : 0, last = 0, raf = 0, seen = false, clock = 0;
@@ -210,7 +259,9 @@
     cam.aspect = w / h; cam.updateProjectionMatrix(); paintFrame();
   };
   var paintFrame = function () {
-    var far = 35 * Math.max(1, 1.3 / cam.aspect), a = 0.74 + turn;
+    var wide = window.innerWidth > 1020, far = wide ? 32 * Math.max(1, 1.2 / cam.aspect) : 31 * Math.max(1, 1.3 / cam.aspect), a = 0.74 + turn;
+    /* on a computer the house sits right of centre and runs down behind the cost panel */
+    if (wide) { cam.setViewOffset(cam.aspect * 1000, 1000, -cam.aspect * 38, 28, cam.aspect * 1000, 1000); } else { cam.clearViewOffset(); }
     cam.position.set(0.7 + Math.sin(a) * far * 0.86, far * 0.47, Math.cos(a) * far * 0.86); cam.lookAt(0.7, 0.75, 0.3);
     renderer.render(scene, cam);
     renderer.shadowMap.autoUpdate = T < END;  /* nothing moves once it is finished */
@@ -227,10 +278,11 @@
   canvas.addEventListener('pointermove', function (e) { if (!drag) { return; } var was = turn; turn = drag.t - (e.clientX - drag.x) * 0.008; spin = turn - was; if (still) { paintFrame(); } });
   ['pointerup', 'pointercancel'].forEach(function (n2) { canvas.addEventListener(n2, function () { drag = null; }); });
   ui.again.addEventListener('click', function () { T = still ? END : 0; pose(T); go(); });
-  pose(T); size();
+  pose(T); size(); if (look === 'blueprint') { setLook('blueprint'); }
   if ('ResizeObserver' in window) { new window.ResizeObserver(size).observe(box); } else { window.addEventListener('resize', size); }
   if ('IntersectionObserver' in window) { new window.IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; go(); }, { threshold: 0.15 }).observe(box); } else { seen = true; go(); }
   document.addEventListener('visibilitychange', go);
   /* for checking a moment: house.at(9) */
+  box.houseLook = setLook;
   box.houseAt = function (t, a) { T = t; pose(t); if (a !== undefined) { turn = a; } paintFrame(); };
 })();

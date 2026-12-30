@@ -124,4 +124,4 @@ both the bubble on the home page and the Pricing page, so change it once.
 
 ## The Small Works house
 
-`assets/js/house.js` draws the renovation at the top of the Small Works page. The stages, timing and costs are in the `STAGES` list at the top of the file. `assets/js/three.min.js` is the three.js library (MIT licence, version 0.170, cut down to the parts used) and is only loaded on that page.
+`assets/js/house.js` draws the renovation at the top of the Small Works page. The stages, timing and costs are in the `STAGES` list at the top of the file. It is drawn as a blueprint; put `data-look="colour"` on the `data-house` div for the full colour version. `assets/js/three.min.js` is the three.js library (MIT licence, version 0.170, cut down to the parts used) and is only loaded on that page.
