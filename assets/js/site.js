@@ -618,7 +618,7 @@
       { t: 'Payment reconciliation', v: ALL },
       { t: 'Retention administration', v: ALL }
     ] },
-    { t: 'AI', open: true, kids: [
+    { t: 'AI', v: ALL, open: true, kids: [
       { t: 'AI functionality control', v: ALL },
       { t: 'AFS connected AI (usage charges)', v: PAID },
       { t: 'User connected AI', v: [true, '*', '*'], dev: true }
