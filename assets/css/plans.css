@@ -264,3 +264,8 @@
   .bubble .ptable .tick svg{width:62%;height:62%}
   .bubble__foot .fine{font-size:.6875rem}
 }
+
+/* Leave a clear margin of the page showing around the popup */
+@media (min-width:900px){
+  .bubble{--row:clamp(19px,calc((86dvh - 152px) / 31),34px);width:min(1100px,82vw);height:86dvh;margin:auto}
+}
