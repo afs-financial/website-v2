@@ -559,8 +559,8 @@
      A row is { t: label, v: [Small Works, Business, Enterprise] }. Each value is
        true = green tick, false = dash, '*' = green tick with a footnote star,
        or any words, such as 'Partial'.
-     Add kids: [rows] to make a row open and close. Add fixed: true to keep its
-     rows always showing.
+     Add kids: [rows] to make a row open and close. Add open: true to start it
+     open. Add fixed: true to keep its rows always showing.
 
      dev: true marks a feature that is not built yet. While SHOW_DEV is true
      those ticks read "In development" instead. Take dev off a row once its
@@ -576,7 +576,7 @@
     { key: 'enterprise', name: 'Enterprise' }
   ];
   var PLAN_ROWS = [
-    { t: 'Cost', v: ['<b>Free</b>', 'From $99 a month', '$2,100 a seat a year'], cls: 'is-cost' },
+    { t: 'Cost', v: ['<b>Free</b><small>one project</small>', '<b>$99</b><small>a month and up</small>', '<b>$2,100</b><small>a seat a year</small>'], cls: 'is-cost' },
     { t: 'Best for', v: ['Renovations and small jobs', 'Growing builders and trades', 'Larger companies and groups'] },
     { t: 'Live projects', v: ['1', 'Up to 10', 'Unlimited'] },
     { t: 'Project size', v: ['Up to $500,000', 'Up to $5M each', 'Unlimited'] },
@@ -621,8 +621,8 @@
       { t: 'AFS connected AI (usage charges)', v: PAID },
       { t: 'User connected AI', v: [true, '*', '*'], dev: true }
     ] },
-    { t: 'Accounting', v: PAID, kids: [
-      { t: 'Accounting system connectors', v: PAID, kids: [
+    { t: 'Accounting', v: PAID, open: true, kids: [
+      { t: 'Accounting system connectors', v: PAID, open: true, kids: [
         { t: 'Xero', v: PAID, dev: true },
         { t: 'MYOB', v: PAID, dev: true },
         { t: 'SAP', v: PAID, dev: true },
@@ -633,13 +633,13 @@
     ] },
     { t: 'Vendor Management', v: ALL },
     { t: 'Customer Management', v: PAID },
-    { t: 'Reporting', v: ['Partial', true, true], kids: [
+    { t: 'Reporting', v: ['Partial', true, true], open: true, kids: [
       { t: 'Bespoke reporting dashboard', v: ['Limited', true, true], dev: true },
       { t: 'Project cashflow', v: ALL },
       { t: 'Company cashflow', v: PAID },
       { t: 'Enterprise cashflow', v: [false, false, true] }
     ] },
-    { t: 'Access and Permissions', v: ['Partial', 'Partial', true], kids: [
+    { t: 'Access and Permissions', v: ['Partial', 'Partial', true], open: true, kids: [
       { t: 'Single sign-on (SSO)', v: [false, false, true], dev: true },
       { t: 'Two-factor login (2FA)', v: ALL, dev: true },
       { t: 'Access permissions', v: PAID }
@@ -658,9 +658,9 @@
     return rows.map(function (r, i) {
       var id = path + (path ? '.' : '') + i;
       var opens = r.kids && !r.fixed;
-      var label = opens ? '<button type="button" class="ptable__open" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>' + r.t + '</span></button>' : r.t;
+      var label = opens ? '<button type="button" class="ptable__open" aria-expanded="' + (r.open ? 'true' : 'false') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>' + r.t + '</span></button>' : r.t;
       var cells = r.v ? r.v.map(function (v) { return '<td>' + planCell(v, r.dev) + '</td>'; }).join('') : '<td></td><td></td><td></td>';
-      return '<tr class="d' + depth + (r.kids ? ' is-group' : '') + (r.cls ? ' ' + r.cls : '') + '" data-row="' + id + '"' + (r.fixed ? ' data-fixed' : '') + '><th scope="row">' + label + '</th>' + cells + '</tr>' +
+      return '<tr class="d' + depth + (r.kids ? ' is-group' : '') + (r.cls ? ' ' + r.cls : '') + '" data-row="' + id + '"' + (r.fixed ? ' data-fixed' : '') + (r.open ? ' data-open' : '') + '><th scope="row">' + label + '</th>' + cells + '</tr>' +
         (r.kids ? planRows(r.kids, depth + 1, id) : '');
     }).join('');
   };
@@ -673,7 +673,7 @@
   var wirePlanTable = function (box) {
     var rows = Array.prototype.slice.call(box.querySelectorAll('tr[data-row]'));
     var open = {};
-    rows.forEach(function (r) { if (r.hasAttribute('data-fixed')) { open[r.dataset.row] = true; } });
+    rows.forEach(function (r) { if (r.hasAttribute('data-fixed') || r.hasAttribute('data-open')) { open[r.dataset.row] = true; } });
     var draw = function () {
       rows.forEach(function (r) {
         var up = r.dataset.row.split('.').slice(0, -1);
