@@ -35,10 +35,11 @@
      Keep each message short enough to fit one line on a phone.
      ========================================================================== */
   var BAR_MESSAGES = [
-    'Every project, balanced daily <a href="auto-balance/">Auto-balance</a>',
+    'Renovating? Track one job for free <a href="small-works/">Small Works</a>',
     'Four Australian builders are piloting AFS',
-    'Founding Partners reserve your preferential pricing <a href="pricing/">Founding Partners</a>'
+    'Every project, balanced daily <a href="auto-balance/">Auto-balance</a>'
   ];
+
   var BAR_SECONDS = 5;
 
   /* ==========================================================================
@@ -54,31 +55,45 @@
      feature panel with a screenshot. Paths are from the site root.
      ========================================================================== */
   var NAV_ITEMS = [
+    { key: 'small-works', label: 'Small Works', href: 'small-works/' },
     {
-      key: 'platform', label: 'Platform', href: 'afs-core/',
-      keys: ['platform', 'products', 'auto-balance', 'afs-core', 'project-administration'],
+      key: 'business', label: 'Business', href: 'business/', keys: ['business'],
       menu: {
-        spotlight: {
-          label: 'Auto-balance', icon: 'balance', href: 'auto-balance/',
-          cta: 'See how it works'
-        },
+        spotlight: { label: 'Business overview', icon: 'clipboard', href: 'business/', cta: 'From $99 a month' },
         groups: [
           {
-            title: 'AFS Core', href: 'afs-core/',
+            title: 'Your projects',
             items: [
-              { label: 'Organisational Architecture', icon: 'org', href: 'afs-core/#organisational-architecture' },
-              { label: 'Entity Management', icon: 'entity', href: 'afs-core/#entity-management' },
-              { label: 'Bespoke Reporting', icon: 'custom', href: 'afs-core/#bespoke-reporting' },
-              { label: 'Aggregated Reporting', icon: 'aggregate', href: 'afs-core/#aggregated-reporting' }
+              { label: 'Project Cost Control', icon: 'clipboard', href: 'business/#project-cost-control' },
+              { label: 'Variations and Claims', icon: 'revenue', href: 'business/#revenue' },
+              { label: 'Commitments &amp; Forecasting', icon: 'costs', href: 'business/#costs' },
+              { label: 'Cashflow Reporting', icon: 'chart', href: 'business/#reporting' }
             ]
           },
           {
-            title: 'Project Administration', href: 'project-administration/',
+            title: 'Your company',
             items: [
-              { label: 'Project Cost Control', icon: 'clipboard', href: 'project-administration/#project-cost-control' },
-              { label: 'Revenue Management', icon: 'revenue', href: 'project-administration/#revenue' },
-              { label: 'Commitments &amp; Forecasting', icon: 'costs', href: 'project-administration/#costs' },
-              { label: 'Reporting', icon: 'chart', href: 'project-administration/#reporting' }
+              { label: 'Payments and Cashflow', icon: 'entity', href: 'business/#company' },
+              { label: 'Connect Your Accounting', icon: 'aggregate', href: 'business/#accounting', status: 'dev' }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      key: 'enterprise', label: 'Enterprise', href: 'enterprise/', keys: ['enterprise', 'auto-balance'],
+      menu: {
+        spotlight: { label: 'Auto-balance', icon: 'balance', href: 'auto-balance/', cta: 'See how it works' },
+        groups: [
+          {
+            title: 'Enterprise overview', href: 'enterprise/',
+            items: [
+              { label: 'Automation in Four Layers', icon: 'balance', href: 'enterprise/#platform' },
+              { label: 'Organisational Architecture', icon: 'org', href: 'enterprise/#organisational-architecture' },
+              { label: 'Entity Management', icon: 'entity', href: 'enterprise/#entity-management' },
+              { label: 'Aggregated Reporting', icon: 'aggregate', href: 'enterprise/#aggregated-reporting' },
+              { label: 'Bespoke Reporting', icon: 'custom', href: 'enterprise/#bespoke-reporting', status: 'dev' },
+              { label: 'Moving From Your Old System', icon: 'chart', href: 'enterprise/#migration' }
             ]
           }
         ]
@@ -153,7 +168,7 @@
         '<button class="nav__trigger' + curCls + '" type="button" aria-expanded="false" aria-controls="menu-' + item.key + '">' +
         item.label + CHEVRON + '</button>' + megaMenu(item) + '</div>';
     }
-    var cls = item.highlight ? ' class="nav__hl"' : '';
+    var cls = (item.highlight ? ' class="nav__hl"' : '') + ' data-nav="' + item.key + '"';
     var cur = item.key === PAGE ? ' aria-current="page"' : '';
     return '<a href="' + ROOT + item.href + '"' + cls + cur + '>' + item.label + '</a>';
   }).join('');
@@ -175,7 +190,7 @@
           '<span class="wordmark-sub">Project Financial Software</span></a>' +
         '</div>' +
         '<button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>' +
-        '<nav class="nav__links" id="primary-nav" aria-label="Primary">' + navLinks + '<a class="nav__login" href="' + ROOT + 'login/">Log in</a>' + bookBtn() + '</nav>' +
+        '<nav class="nav__links" id="primary-nav" aria-label="Primary">' + navLinks + '<a class="nav__login" href="https://uat.afscommercial.com.au">Log in</a>' + bookBtn() + '</nav>' +
         '<div class="nav__cta">' + bookBtn() + '</div>' +
       '</div></header>';
   }
@@ -184,8 +199,9 @@
   if (footerSlot) {
     /* Footer links: the real pages, rather than the nav groupings */
     var FOOT_LINKS = [
-      ['Auto-balance', 'auto-balance/'], ['AFS Core', 'afs-core/'], ['Project Administration', 'project-administration/'],
-      ['AFS Consulting', 'consulting/'], ['Founding Partners', 'pricing/'], ['Resources', 'resources/'], ['About', 'about/']
+      ['Small Works', 'small-works/'], ['Business', 'business/'], ['Enterprise', 'enterprise/'], ['Pricing', 'pricing/'],
+      ['Auto-balance', 'auto-balance/'], ['Founding Partners', 'founding-partners/'], ['AFS Consulting', 'consulting/'],
+      ['Resources', 'resources/'], ['About', 'about/']
     ];
     var footLinks = FOOT_LINKS.map(function (l) {
       return '<li><a href="' + ROOT + l[1] + '">' + l[0] + '</a></li>';
@@ -393,7 +409,8 @@
   /* ------------------------------------------------- Hero screenshot slideshow */
   /* The hero screen cycles through the product screenshots. The incoming image
      fades in over the outgoing one, so the screen never dips to dark. */
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.laptop__slide'));
+  document.querySelectorAll('.laptop__screen').forEach(function (screen) {
+  var slides = Array.prototype.slice.call(screen.querySelectorAll('.laptop__slide'));
   if (slides.length > 1 && !reduced) {
     var slideIndex = 0;
     window.setInterval(function () {
@@ -408,6 +425,7 @@
       window.setTimeout(function () { prev.classList.remove('is-prev'); }, 950);
     }, 4500);
   }
+  });
 
   /* ------------------------------------------- Accounting system ticker */
   /* Rolls through the accounting systems AFS connects to, then the AFS ledger.
@@ -532,6 +550,222 @@
     }
     sync();
   }
+
+  /* ==========================================================================
+     PLANS
+
+     One list feeds the welcome bubble and the Pricing page.
+
+     A row is { t: label, v: [Small Works, Business, Enterprise] }. Each value is
+       true = green tick, false = dash, '*' = green tick with a footnote star,
+       or any words, such as 'Partial'.
+     Add kids: [rows] to make a row open and close. Add fixed: true to keep its
+     rows always showing.
+
+     dev: true marks a feature that is not built yet. While SHOW_DEV is true
+     those ticks read "In development" instead. Take dev off a row once its
+     feature is live.
+     ========================================================================== */
+  var SHOW_DEV = false;
+  var ALL = [true, true, true];
+  var PAID = [false, true, true];
+  var OPT = ['Opt in', true, true];
+  var PLANS = [
+    { key: 'small-works', name: 'Small Works' },
+    { key: 'business', name: 'Business' },
+    { key: 'enterprise', name: 'Enterprise' }
+  ];
+  var PLAN_ROWS = [
+    { t: 'Cost', v: ['<b>Free</b>', 'From $99 a month', '$2,100 a seat a year'], cls: 'is-cost' },
+    { t: 'Best for', v: ['Renovations and small jobs', 'Growing builders and trades', 'Larger companies and groups'] },
+    { t: 'Live projects', v: ['1', 'Up to 10', 'Unlimited'] },
+    { t: 'Project size', v: ['Up to $500,000', 'Up to $5M each', 'Unlimited'] },
+    { t: 'Companies', v: ['1', '1', 'Unlimited'] },
+    { t: 'Project Forecasting', v: ALL, kids: [
+      { t: 'Budget', v: ALL },
+      { t: 'Budget variations', v: ALL },
+      { t: 'Adjusted budget reconciliation', v: ALL },
+      { t: 'Commitments', v: ALL, kids: [
+        { t: 'Subcontracts', v: ALL },
+        { t: 'Purchase orders', v: ALL },
+        { t: 'Invoices without commitments', v: ALL }
+      ] },
+      { t: 'Forecasting', v: ALL },
+      { t: 'Final cost reconciliation', v: ALL },
+      { t: 'Budget v final cost comparison', v: ALL }
+    ] },
+    { t: 'Accounts Payable', v: ['Partial', true, true], kids: [
+      { t: 'Invoice inbox', v: ALL },
+      { t: 'Invoice allocations', v: ALL },
+      { t: 'Subcontract progress claim reconciliation', v: ALL },
+      { t: 'Invoice reconciliation', v: ALL },
+      { t: 'Approval workflows', v: PAID },
+      { t: 'Accounts payable register', v: PAID },
+      { t: 'Batching invoices', v: PAID },
+      { t: 'Bank feeds', v: PAID, dev: true },
+      { t: 'Payment reconciliation', v: ALL },
+      { t: 'Retention administration', v: ALL }
+    ] },
+    { t: 'Accounts Receivable', v: ['Partial', true, true], kids: [
+      { t: 'Claim creation', v: OPT },
+      { t: 'Claim issue pathways', v: OPT },
+      { t: 'Claim assessment reconciliation', v: OPT },
+      { t: 'Invoice generation and issue pathways', v: OPT },
+      { t: 'Accounts receivable register', v: PAID },
+      { t: 'Bank feeds', v: PAID, dev: true },
+      { t: 'Payment reconciliation', v: ALL },
+      { t: 'Retention administration', v: ALL }
+    ] },
+    { t: 'AI', fixed: true, kids: [
+      { t: 'AI functionality control', v: ALL },
+      { t: 'AFS connected AI (usage charges)', v: PAID },
+      { t: 'User connected AI', v: [true, '*', '*'], dev: true }
+    ] },
+    { t: 'Accounting', v: PAID, kids: [
+      { t: 'Accounting system connectors', v: PAID, kids: [
+        { t: 'Xero', v: PAID, dev: true },
+        { t: 'MYOB', v: PAID, dev: true },
+        { t: 'SAP', v: PAID, dev: true },
+        { t: 'Sage', v: PAID, dev: true },
+        { t: 'Other', v: [false, 'Upon request', 'Upon request'] }
+      ] },
+      { t: 'In-system accounting', v: [false, false, true] }
+    ] },
+    { t: 'Vendor Management', v: ALL },
+    { t: 'Customer Management', v: PAID },
+    { t: 'Reporting', v: ['Partial', true, true], kids: [
+      { t: 'Bespoke reporting dashboard', v: ['Limited', true, true], dev: true },
+      { t: 'Project cashflow', v: ALL },
+      { t: 'Company cashflow', v: PAID },
+      { t: 'Enterprise cashflow', v: [false, false, true] }
+    ] },
+    { t: 'Access and Permissions', v: ['Partial', 'Partial', true], kids: [
+      { t: 'Single sign-on (SSO)', v: [false, false, true], dev: true },
+      { t: 'Two-factor login (2FA)', v: ALL, dev: true },
+      { t: 'Access permissions', v: PAID }
+    ] }
+  ];
+  var FINE = '<p class="fine">Prices exclude GST.</p><p class="fine">* A connection fee applies, to cover setting up and maintaining the connection.</p>';
+  var TICK = '<span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg><span class="sr">Included</span></span>';
+  var planCell = function (v, dev) {
+    if (dev && SHOW_DEV && (v === true || v === '*')) { return '<span class="lim">In development</span>'; }
+    if (v === true) { return TICK; }
+    if (v === '*') { return '<span class="star">' + TICK + '<i>*</i></span>'; }
+    if (v === false) { return '<span class="nope" aria-hidden="true">&ndash;</span><span class="sr">Not included</span>'; }
+    return '<span class="lim">' + v + '</span>';
+  };
+  var planRows = function (rows, depth, path) {
+    return rows.map(function (r, i) {
+      var id = path + (path ? '.' : '') + i;
+      var opens = r.kids && !r.fixed;
+      var label = opens ? '<button type="button" class="ptable__open" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>' + r.t + '</span></button>' : r.t;
+      var cells = r.v ? r.v.map(function (v) { return '<td>' + planCell(v, r.dev) + '</td>'; }).join('') : '<td></td><td></td><td></td>';
+      return '<tr class="d' + depth + (r.kids ? ' is-group' : '') + (r.cls ? ' ' + r.cls : '') + '" data-row="' + id + '"' + (r.fixed ? ' data-fixed' : '') + '><th scope="row">' + label + '</th>' + cells + '</tr>' +
+        (r.kids ? planRows(r.kids, depth + 1, id) : '');
+    }).join('');
+  };
+  var planTable = function () {
+    return '<table class="ptable"><thead><tr><th scope="col"><span class="sr">Feature</span></th>' + PLANS.map(function (p) {
+      return '<th scope="col"><a href="' + ROOT + p.key + '/">' + p.name + '</a></th>';
+    }).join('') + '</tr></thead><tbody>' + planRows(PLAN_ROWS, 0, '') + '</tbody></table>';
+  };
+  /* A row shows when every row above it in its section is open */
+  var wirePlanTable = function (box) {
+    var rows = Array.prototype.slice.call(box.querySelectorAll('tr[data-row]'));
+    var open = {};
+    rows.forEach(function (r) { if (r.hasAttribute('data-fixed')) { open[r.dataset.row] = true; } });
+    var draw = function () {
+      rows.forEach(function (r) {
+        var up = r.dataset.row.split('.').slice(0, -1);
+        r.hidden = up.some(function (x, i) { return !open[up.slice(0, i + 1).join('.')]; });
+      });
+    };
+    rows.forEach(function (r) {
+      var b = r.querySelector('.ptable__open');
+      if (!b) { return; }
+      r.addEventListener('click', function () {
+        open[r.dataset.row] = !open[r.dataset.row];
+        b.setAttribute('aria-expanded', open[r.dataset.row] ? 'true' : 'false');
+        draw();
+      });
+    });
+    draw();
+  };
+  document.querySelectorAll('[data-plan-table]').forEach(function (el) { el.innerHTML = planTable() + FINE; wirePlanTable(el); });
+
+  /* The welcome bubble. It opens on the home page once a visit. Closing it
+     draws it into Pricing in the menu, which is always lit. That it has been
+     seen is kept in sessionStorage, so it opens again on the next visit. */
+  var SEEN = 'afs-plans-seen';
+  var seen = false;
+  try { seen = window.sessionStorage.getItem(SEEN) === '1'; } catch (e) { /* storage off */ }
+  var lightPricing = function (flash) {
+    var link = document.querySelector('[data-nav="pricing"]');
+    if (link) { link.classList.add('is-lit'); if (flash) { link.classList.add('is-landing'); } }
+    if (toggle) { toggle.classList.add('is-lit'); }
+  };
+  lightPricing(false);
+
+  if (window.HTMLDialogElement) {
+    var bubble = document.createElement('dialog');
+    bubble.className = 'bubble';
+    bubble.setAttribute('aria-labelledby', 'bubble-title');
+    bubble.innerHTML = '<div class="bubble__head"><h2 id="bubble-title">Which AFS suits you?</h2>' +
+      '<button class="bubble__x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>' +
+      '<div class="bubble__body">' + planTable() + '</div>' +
+      '<div class="bubble__foot">' + FINE + '</div>';
+    document.body.appendChild(bubble);
+    wirePlanTable(bubble);
+
+    var closing = false;
+    var closeBubble = function () {
+      if (closing || !bubble.open) { return; }
+      closing = true;
+      try { window.sessionStorage.setItem(SEEN, '1'); } catch (e) { /* storage off */ }
+      var done = function () {
+        bubble.close(); closing = false; bubble.classList.remove('is-going');
+        lightPricing(true);
+      };
+      var link = document.querySelector('[data-nav="pricing"]');
+      var target = desktop.matches ? link : toggle;
+      if (reduced || !target || !bubble.animate) { done(); return; }
+      var b = bubble.getBoundingClientRect();
+      var t = target.getBoundingClientRect();
+      var dx = t.left + t.width / 2 - (b.left + b.width / 2);
+      var dy = t.top + t.height / 2 - (b.top + b.height / 2);
+      bubble.classList.add('is-going');
+      var run = bubble.animate([
+        { transform: 'none', borderRadius: '28px', opacity: 1, easing: 'cubic-bezier(.4,0,.7,.4)' },
+        { transform: 'translate(' + dx * 0.35 + 'px,' + dy * 0.45 + 'px) scale(.5,.42)', borderRadius: '80px', opacity: 1, offset: 0.5, easing: 'cubic-bezier(.3,.3,.6,1)' },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.04,.02)', borderRadius: '300px', opacity: 0.7 }
+      ], { duration: 620, fill: 'forwards' });
+      run.onfinish = function () { done(); run.cancel(); };
+    };
+    var openBubble = function () { if (!bubble.open) { bubble.showModal(); bubble.querySelector('.bubble__body').scrollTop = 0; } };
+    bubble.querySelector('.bubble__x').addEventListener('click', closeBubble);
+    bubble.addEventListener('cancel', function (e) { e.preventDefault(); closeBubble(); });
+    bubble.addEventListener('click', function (e) { if (e.target === bubble) { closeBubble(); } });
+    bubble.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        try { window.sessionStorage.setItem(SEEN, '1'); } catch (e) { /* storage off */ }
+        bubble.close(); lightPricing(false);
+      });
+    });
+    document.querySelectorAll('[data-open-plans]').forEach(function (b) { b.addEventListener('click', openBubble); });
+    if (PAGE === 'home' && !seen) { window.setTimeout(openBubble, 700); }
+  }
+
+  /* Sign-up is not built yet. Until SIGNUP_URL is set, these buttons say so. */
+  var SIGNUP_URL = '';
+  document.querySelectorAll('[data-signup]').forEach(function (b) {
+    if (SIGNUP_URL) { b.setAttribute('href', SIGNUP_URL); return; }
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      var n = b.parentNode.querySelector('.signup-note');
+      if (!n) { n = document.createElement('p'); n.className = 'signup-note'; n.setAttribute('role', 'status'); b.parentNode.appendChild(n); }
+      n.textContent = 'Sign-up opens here at launch.';
+    });
+  });
 
   /* ------------------------------------------------------------------- Booking */
   if (BOOKING_URL) {

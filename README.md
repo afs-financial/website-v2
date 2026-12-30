@@ -108,3 +108,16 @@ Website hosting and email are independent of each other.
   pending sign off from every member. Search for "Advisory board hidden" and
   delete the two comment markers to bring it back.
 - Two advisory board seats remain shown as to be confirmed.
+
+## Plans and the welcome bubble
+
+The plan table is one list, `PLAN_ROWS`, near the end of `assets/js/site.js`. It feeds
+both the bubble on the home page and the Pricing page, so change it once.
+
+- A row marked `dev: true` is a feature that is not built yet.
+- **Before this goes live, set `SHOW_DEV = true`** unless every one of those is built.
+  Their ticks then read "In development". Take `dev: true` off a row as it ships.
+- `SIGNUP_URL` is empty until online sign-up exists. The Start free and Get started
+  buttons show a short note until it is set.
+- Log in goes straight to the UAT address, set in the header block of `site.js`.
+- Styles for the table, bubble and new pages are in `assets/css/plans.css`.
