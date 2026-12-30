@@ -580,7 +580,7 @@
     { t: 'Best for', v: ['Renovations and small jobs', 'Growing builders and trades', 'Larger companies and groups'] },
     { t: 'Live projects', v: ['1', 'Up to 10', 'Unlimited'] },
     { t: 'Project size', v: ['Up to $500,000', 'Up to $5M each', 'Unlimited'] },
-    { t: 'Companies', v: ['1', '1', 'Unlimited'] },
+    { t: 'Companies', v: ['1 (as applicable)', '1', 'Unlimited'] },
     { t: 'Vendor Management', v: ALL },
     { t: 'Customer Management', v: PAID },
     { t: 'Project Forecasting', v: ALL, kids: [
