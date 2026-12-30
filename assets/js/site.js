@@ -605,7 +605,7 @@
       { t: 'Accounts payable register', v: PAID },
       { t: 'Batching invoices', v: PAID },
       { t: 'Bank feeds', v: PAID, dev: true },
-      { t: 'Payment reconciliation', v: ['Partial', true, true] },
+      { t: 'Payment reconciliation', v: ALL },
       { t: 'Retention administration', v: ALL }
     ] },
     { t: 'Accounts Receivable', v: ['Partial', true, true], kids: [
@@ -615,10 +615,10 @@
       { t: 'Invoice generation and issue pathways', v: OPT },
       { t: 'Accounts receivable register', v: PAID },
       { t: 'Bank feeds', v: PAID, dev: true },
-      { t: 'Payment reconciliation', v: ['Partial', true, true] },
+      { t: 'Payment reconciliation', v: ALL },
       { t: 'Retention administration', v: ALL }
     ] },
-    { t: 'AI', v: ALL, open: true, kids: [
+    { t: 'AI', v: ['Partial', true, true], open: true, kids: [
       { t: 'AI functionality control', v: ALL },
       { t: 'AFS connected AI (usage charges)', v: PAID },
       { t: 'User connected AI', v: [true, '*', '*'], dev: true }
