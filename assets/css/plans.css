@@ -226,3 +226,18 @@
 .ways .way{background:var(--blue-100)}
 .ways .way h3 span{color:var(--blue-500)}
 .ways .way h3 small{color:var(--slate-700)}
+
+/* The plan popup fills most of the screen. On a computer the rows share the
+   height, so all of the sections that start open fit without scrolling. */
+.bubble{width:calc(100vw - 1.5rem);max-width:none;height:calc(100dvh - 1.5rem);max-height:none}
+.bubble__body{flex:1;min-height:0}
+@media (min-width:900px){
+  .bubble{--row:clamp(22px,calc((100dvh - 212px) / 31),38px);width:calc(100vw - 3rem);height:calc(100dvh - 2.5rem)}
+  .bubble__head{padding:.7rem 1.1rem .2rem 2.25rem}.bubble__body{padding:0 2.25rem}
+  .bubble .ptable th:first-child{width:28%}
+  .bubble .ptable thead th{padding:0 .6rem .15rem}.bubble .ptable thead a{font-size:1.0625rem;padding:.3rem .25rem}
+  .bubble .ptable tbody th,.bubble .ptable tbody td{height:var(--row);padding-block:0;font-size:clamp(.8125rem,calc(var(--row) * .52),1rem);line-height:1.2}
+  .bubble .ptable .tick{width:clamp(17px,calc(var(--row) * .7),22px);height:clamp(17px,calc(var(--row) * .7),22px)}
+  .bubble .ptable .tick,.bubble .ptable .tick svg{vertical-align:middle}
+  .bubble__foot{display:flex;gap:2rem;padding:.6rem 2.25rem .75rem}.bubble__foot .fine{margin:0}
+}
