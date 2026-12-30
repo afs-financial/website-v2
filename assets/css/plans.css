@@ -216,3 +216,10 @@
 .ways .way h3 small{font-size:1rem;font-weight:700;letter-spacing:-.01em}
 .ways .way p{max-width:none;margin-inline:auto;text-wrap:balance}
 .ways .way p span{white-space:nowrap}
+
+/* Home page: three short steps */
+.brief__head{text-align:center}
+.brief{list-style:none;margin:clamp(2rem,4vw,3rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem clamp(1.5rem,4vw,3.5rem);text-align:center}
+.brief h3{font-family:var(--pjs);font-weight:700;font-size:1.25rem;letter-spacing:-.015em;color:var(--navy-800);margin-bottom:.4rem}
+.brief p{font-size:1.0625rem;color:var(--slate-700);max-width:none;margin-inline:auto;text-wrap:balance}
+@media (max-width:760px){.brief{grid-template-columns:1fr;gap:1.75rem}}
