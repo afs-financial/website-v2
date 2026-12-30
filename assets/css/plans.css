@@ -241,3 +241,15 @@
   .bubble .ptable .tick,.bubble .ptable .tick svg{vertical-align:middle}
   .bubble__foot{display:flex;gap:2rem;padding:.6rem 2.25rem .75rem}.bubble__foot .fine{margin:0}
 }
+
+/* The close button sits on the corner and overlaps the page behind */
+.bubble{overflow:visible;width:calc(100vw - 2rem);height:calc(100dvh - 2.25rem);margin:1.5rem auto .75rem}
+.bubble__head{min-height:46px;padding-right:3.5rem}
+.bubble__x{position:absolute;z-index:3;top:-18px;right:-12px;width:60px;height:60px;border:4px solid var(--white);box-shadow:0 10px 26px -8px rgba(2,7,16,.7)}
+.bubble__x svg{width:26px;height:26px}
+@media (min-width:900px){
+  .bubble{--row:clamp(22px,calc((100dvh - 205px) / 31),38px);width:calc(100vw - 5rem);height:calc(100dvh - 3rem);margin:2.25rem auto .75rem}
+  .bubble__head{min-height:0;padding:.75rem 4rem .1rem 2.25rem}
+  .bubble__x{top:-30px;right:-30px;width:84px;height:84px;border-width:5px}
+  .bubble__x svg{width:38px;height:38px}
+}
