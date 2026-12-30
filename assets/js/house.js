@@ -185,7 +185,7 @@
   var makePrint = function () {
     var L = {
       old: new G.LineBasicMaterial({ color: 0x5f9ede }), demo: new G.LineDashedMaterial({ color: 0x9cc9f7, dashSize: 0.16, gapSize: 0.12 }), 'new': new G.LineBasicMaterial({ color: 0xffffff }),
-      garden: new G.LineBasicMaterial({ color: 0x4a9aee, transparent: true, opacity: 0.55 }), ground: new G.LineBasicMaterial({ color: 0x7ab6f5, transparent: true, opacity: 0.24 }), dim: new G.LineBasicMaterial({ color: 0x7ab6f5 })
+      garden: new G.LineBasicMaterial({ color: 0x4a9aee, transparent: true, opacity: 0.55 }), ground: new G.LineBasicMaterial({ color: 0x7ab6f5, transparent: true, opacity: 0.24 })
     };
     var F = function (c, o) { return new G.MeshStandardMaterial(Object.assign({ color: c, roughness: 1, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 1.5 }, o || {})); };
     var fill = { old: F(0x0b2c5e), demo: F(0x0c2649, { transparent: true, opacity: 0.35, depthWrite: false }), 'new': F(0x174a8c), garden: F(0x0d2a52), ground: F(0x08275a), glass: F(0x4a9aee, { transparent: true, opacity: 0.2, depthWrite: false }), pane: F(0x0f3363, { emissive: 0x4a9aee, emissiveIntensity: 0 }) };
@@ -197,21 +197,11 @@
       var e = new G.LineSegments(new G.EdgesGeometry(o.geometry, 20), L[tag]); if (tag === 'demo') { e.computeLineDistances(); } o.add(e);
       return { o: o, m: o.material, f: o.material === M.glass ? fill.glass : o.material === M.glassMain ? fill.pane : fill[tag], e: e };
     });
-    /* the drawing sheet: a one metre grid, dimensions and labels */
+    /* the drawing sheet: a one metre grid */
     var sheet = new G.Group(), pts = [], line = function (list, m) { var g = new G.BufferGeometry(); g.setAttribute('position', new G.Float32BufferAttribute(list, 3)); var o = new G.LineSegments(g, m); return o; };
     for (var a = -5; a <= 6; a++) { pts.push(a, 0.01, -4.3, a, 0.01, 4.9); } for (a = -4; a <= 4; a++) { pts.push(-5.5, 0.01, a, 6.9, 0.01, a); }
     sheet.add(line(pts, L.ground)); house.add(sheet);
-    var note = function (text, x, y, z, size, colour) {
-      var c = document.createElement('canvas'), k = c.getContext('2d'), font = '600 44px "Plus Jakarta Sans", sans-serif'; k.font = font; c.width = Math.ceil(k.measureText(text).width) + 24; c.height = 64;
-      k.font = font; k.fillStyle = colour; k.textBaseline = 'middle'; k.fillText(text, 12, 34); var tx = new G.CanvasTexture(c); tx.colorSpace = G.SRGBColorSpace;
-      var o = new G.Sprite(new G.SpriteMaterial({ map: tx, transparent: true, depthTest: false })); o.scale.set(size * c.width / 64, size, 1); o.position.set(x, y, z); return o;
-    };
-    var dims = new G.Group(), u = 0.13;
-    dims.add(line([0, 0.03, 4.45, 5, 0.03, 4.45, 0, 0.03, 4.15, 0, 0.03, 4.75, 5, 0.03, 4.15, 5, 0.03, 4.75, -u, 0.03, 4.45 + u, u, 0.03, 4.45 - u, 5 - u, 0.03, 4.45 + u, 5 + u, 0.03, 4.45 - u,
-      6.6, 0.03, -3.4, 6.6, 0.03, 0.8, 6.3, 0.03, -3.4, 6.85, 0.03, -3.4, 6.3, 0.03, 0.8, 6.85, 0.03, 0.8, 6.6 - u, 0.03, -3.4 + u, 6.6 + u, 0.03, -3.4 - u, 6.6 - u, 0.03, 0.8 + u, 6.6 + u, 0.03, 0.8 - u], L.dim));
-    dims.add(note('5,000', 2.5, 0.05, 5.0, 0.5, '#B3D4FA')); dims.add(note('4,200', 7.25, 0.05, -1.3, 0.5, '#B3D4FA')); house.add(dims);
-    var tags = [note('EXISTING', X0 + W / 2, base + H + R + 0.75, Z1 + 0.6, 0.5, '#7AB6F5'), note('NEW', 4.3, base + HF + 1.75, -1.2, 0.5, '#FFFFFF')]; tags.forEach(function (o) { house.add(o); });
-    return { kept: kept, L: L, fill: fill, extra: [sheet, dims].concat(tags), dims: dims, tags: tags };
+    return { kept: kept, L: L, fill: fill, extra: [sheet] };
   };
   var setLook = function (name) {
     look = name; var on = name === 'blueprint'; if (on && !print) { print = makePrint(); }
@@ -244,8 +234,6 @@
     if (look === 'blueprint' && print) {
       print.L.old.color.lerpColors(paleLine, whiteLine, paint * 0.85); print.fill.old.color.lerpColors(paleFill, newFill, paint);
       print.fill.pane.emissiveIntensity = 0.9 * ease(clamp((T - t6 - 2.2) / 1));
-      print.dims.visible = T > t2 + 0.6; print.tags[1].visible = T > t2 + 1.6;
-      var out = 1 - ease(clamp((T - t6 - 2) / 1)); print.tags.forEach(function (o) { o.material.opacity = out; });
     }
     readout(T);
   };
