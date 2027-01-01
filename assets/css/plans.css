@@ -211,7 +211,7 @@
 .bubble{width:calc(100vw - 1.5rem);max-width:none;height:calc(100dvh - 1.5rem);max-height:none}
 .bubble__body{flex:1;min-height:0}
 @media (min-width:900px){
-  .bubble{--row:clamp(22px,calc((100dvh - 212px) / 31),38px);width:calc(100vw - 3rem);height:calc(100dvh - 2.5rem)}
+  .bubble{--row:clamp(22px,calc((100dvh - 212px) / 34),38px);width:calc(100vw - 3rem);height:calc(100dvh - 2.5rem)}
   .bubble__head{padding:.7rem 1.1rem .2rem 2.25rem}.bubble__body{padding:0 2.25rem}
   .bubble .ptable th:first-child{width:28%}
   .bubble .ptable thead th{padding:0 .6rem .15rem}.bubble .ptable thead a{font-size:1.0625rem;padding:.3rem .25rem}
@@ -227,7 +227,7 @@
 .bubble__x{position:absolute;z-index:3;top:-18px;right:-12px;width:60px;height:60px;border:4px solid var(--white);box-shadow:0 10px 26px -8px rgba(2,7,16,.7)}
 .bubble__x svg{width:26px;height:26px}
 @media (min-width:900px){
-  .bubble{--row:clamp(22px,calc((100dvh - 205px) / 31),38px);width:calc(100vw - 5rem);height:calc(100dvh - 3rem);margin:2.25rem auto .75rem}
+  .bubble{--row:clamp(22px,calc((100dvh - 205px) / 34),38px);width:calc(100vw - 5rem);height:calc(100dvh - 3rem);margin:2.25rem auto .75rem}
   .bubble__head{min-height:0;padding:.75rem 4rem .1rem 2.25rem}
   .bubble__x{top:-30px;right:-30px;width:84px;height:84px;border-width:5px}
   .bubble__x svg{width:38px;height:38px}
@@ -235,7 +235,7 @@
 
 /* Smaller text in the popup */
 @media (min-width:900px){
-  .bubble{--row:clamp(19px,calc((100dvh - 200px) / 31),36px)}
+  .bubble{--row:clamp(19px,calc((100dvh - 200px) / 34),36px)}
   .bubble__head h2{font-size:1.0625rem}
   .bubble .ptable thead a{font-size:.875rem}
   .bubble .ptable tbody th,.bubble .ptable tbody td{font-size:clamp(.75rem,calc(var(--row) * .42),.875rem)}
@@ -246,12 +246,12 @@
 
 /* Leave a clear margin of the page showing around the popup */
 @media (min-width:900px){
-  .bubble{--row:clamp(19px,calc((86dvh - 152px) / 31),34px);width:min(1100px,82vw);height:86dvh;margin:auto}
+  .bubble{--row:clamp(19px,calc((86dvh - 152px) / 34),34px);width:min(1100px,82vw);height:86dvh;margin:auto}
 }
 
 /* More white space between the table and the edge of the popup */
 @media (min-width:900px){
-  .bubble{--side:clamp(3.5rem,6.5vw,5.5rem);--row:clamp(19px,calc((86dvh - 178px) / 31),34px)}
+  .bubble{--side:clamp(3.5rem,6.5vw,5.5rem);--row:clamp(19px,calc((86dvh - 178px) / 34),34px)}
   .bubble__head{padding:1.6rem var(--side) .35rem}
   .bubble__body{padding:0 var(--side)}
   .bubble__foot{margin-inline:var(--side);padding:.7rem 0 1.3rem}
@@ -260,7 +260,7 @@
 /* Waitlist button under the Small Works heading */
 .ptable thead a.waitbtn{display:block;width:fit-content;margin:.1rem auto .35rem;padding:.25rem .8rem;border-radius:999px;background:var(--navy-800);color:var(--white);font-weight:600;font-size:.75rem;line-height:1.3}
 .ptable thead a.waitbtn:hover{background:var(--blue-500)}
-@media (min-width:900px){.bubble{--row:clamp(18px,calc((86dvh - 202px) / 31),34px)}.bubble .ptable thead a.waitbtn{margin:0 auto .3rem;padding:.2rem .75rem;font-size:.6875rem}}
+@media (min-width:900px){.bubble{--row:clamp(16.5px,calc((86dvh - 206px) / 34),34px)}.bubble .ptable thead a.waitbtn{margin:0 auto .3rem;padding:.2rem .75rem;font-size:.6875rem}}
 @media (max-width:640px){.ptable thead a.waitbtn{padding:.25rem .55rem;font-size:.6875rem}}
 @media (min-width:1500px){.house__view{-webkit-mask-image:linear-gradient(90deg,transparent 13%,#000 36%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent 13%,#000 36%,#000 90%,transparent)}}
 /* Waitlist pop-up */

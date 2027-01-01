@@ -581,68 +581,74 @@
     { t: 'Live projects', v: ['1', 'Up to 10', 'Unlimited'] },
     { t: 'Project value', v: ['Up to $750,000 inc GST', 'Up to $5M each ex GST', 'Unlimited'] },
     { t: 'Companies', v: ['1 (as applicable)', '1', 'Unlimited'] },
-    { t: 'Vendor Management', v: ALL },
+    /* From here down, names and order follow "What you get" on the Small Works
+       page (small-works.html). Change both together. */
+    { t: 'Trades &amp; Suppliers', v: ALL },
     { t: 'Customer Management', v: PAID },
-    { t: 'Project Forecasting', v: ALL, kids: [
-      { t: 'Budget', v: ALL },
-      { t: 'Budget variations', v: ALL },
-      { t: 'Adjusted budget reconciliation', v: ALL },
-      { t: 'Commitments', v: ALL, kids: [
-        { t: 'Subcontracts', v: ALL },
-        { t: 'Purchase orders', v: ALL },
-        { t: 'Invoices without commitments', v: ALL }
-      ] },
-      { t: 'Forecasting', v: ALL },
-      { t: 'Final cost reconciliation', v: ALL },
-      { t: 'Budget v final cost comparison', v: ALL }
+    { t: 'Budget', v: ALL, kids: [
+      { t: 'Original Budget', v: ALL },
+      { t: 'Budget Variations', v: ALL },
+      { t: 'Adjusted Budget Reconciliation', v: ALL }
+    ] },
+    { t: 'Commitments', v: ALL, kids: [
+      { t: 'Subcontracts &amp; Purchase Orders', v: ALL },
+      { t: 'Variations', v: ALL },
+      { t: 'Invoices Without Commitments', v: ALL }
+    ] },
+    { t: 'Forecasting', v: ALL, kids: [
+      { t: 'Forecast', v: ALL },
+      { t: 'Forecast Final Cost', v: ALL },
+      { t: 'Budget v Final Cost', v: ALL }
     ] },
     { t: 'Accounts Payable', v: ['Partial', true, true], kids: [
-      { t: 'Invoice inbox', v: ALL },
-      { t: 'Invoice allocations', v: ALL },
-      { t: 'Subcontract progress claim reconciliation', v: ALL },
-      { t: 'Invoice reconciliation', v: ALL },
-      { t: 'Approval workflows', v: PAID },
-      { t: 'Accounts payable register', v: PAID },
-      { t: 'Batching invoices', v: PAID },
-      { t: 'Bank feeds', v: PAID, dev: true },
-      { t: 'Payment reconciliation', v: ALL },
-      { t: 'Retention administration', v: ALL }
+      { t: 'Invoice Inbox', v: ALL },
+      { t: 'Invoice Allocations', v: ALL },
+      { t: 'Progress Claims', v: ALL },
+      { t: 'Invoice Reconciliation', v: ALL },
+      { t: 'Payment Reconciliation', v: ALL },
+      { t: 'Retention', v: ALL },
+      { t: 'Approval Workflows', v: PAID },
+      { t: 'Accounts Payable Register', v: PAID },
+      { t: 'Batching Invoices', v: PAID },
+      { t: 'Bank Feeds', v: PAID, dev: true }
     ] },
     { t: 'Accounts Receivable', v: ['Partial', true, true], kids: [
-      { t: 'Claim creation', v: OPT },
-      { t: 'Claim issue pathways', v: OPT },
-      { t: 'Claim assessment reconciliation', v: OPT },
-      { t: 'Invoice generation and issue pathways', v: OPT },
-      { t: 'Accounts receivable register', v: PAID },
-      { t: 'Bank feeds', v: PAID, dev: true },
-      { t: 'Payment reconciliation', v: ALL },
-      { t: 'Retention administration', v: ALL }
+      { t: 'Claims &amp; Invoices', v: OPT, kids: [
+        { t: 'Claim Creation', v: OPT },
+        { t: 'Claim Issue Pathways', v: OPT },
+        { t: 'Claim Assessment Reconciliation', v: OPT },
+        { t: 'Invoice Generation and Issue Pathways', v: OPT }
+      ] },
+      { t: 'Payments &amp; Retention', v: ALL },
+      { t: 'Accounts Receivable Register', v: PAID },
+      { t: 'Bank Feeds', v: PAID, dev: true }
+    ] },
+    { t: 'Reporting', v: ['Partial', true, true], open: true, kids: [
+      { t: 'Project Cashflow', v: ALL },
+      { t: 'Project Dashboard', v: ALL },
+      { t: 'Bespoke Reporting Dashboard', v: ['Limited', true, true], dev: true },
+      { t: 'Company Cashflow', v: PAID },
+      { t: 'Enterprise Cashflow', v: [false, false, true] }
     ] },
     { t: 'AI', v: ['Partial', true, true], open: true, kids: [
-      { t: 'AI functionality control', v: ALL },
-      { t: 'AFS connected AI (usage charges)', v: PAID },
-      { t: 'User connected AI', v: [true, '*', '*'], dev: true }
+      { t: 'AI Control', v: ALL },
+      { t: 'Your Own AI', v: [true, '*', '*'], dev: true },
+      { t: 'AFS Connected AI (usage charges)', v: PAID }
     ] },
     { t: 'Accounting', v: PAID, open: true, kids: [
-      { t: 'Accounting system connectors', v: PAID, open: true, kids: [
+      { t: 'Accounting System Connectors', v: PAID, open: true, kids: [
         { t: 'Xero', v: PAID, dev: true },
         { t: 'MYOB', v: PAID, dev: true },
         { t: 'SAP', v: PAID, dev: true },
         { t: 'Sage', v: PAID, dev: true },
         { t: 'Other', v: [false, 'Upon request', 'Upon request'] }
       ] },
-      { t: 'In-system accounting', v: [false, false, true] }
-    ] },
-    { t: 'Reporting', v: ['Partial', true, true], open: true, kids: [
-      { t: 'Bespoke reporting dashboard', v: ['Limited', true, true], dev: true },
-      { t: 'Project cashflow', v: ALL },
-      { t: 'Company cashflow', v: PAID },
-      { t: 'Enterprise cashflow', v: [false, false, true] }
+      { t: 'In-system Accounting', v: [false, false, true] }
     ] },
     { t: 'Access and Permissions', v: ['Partial', 'Partial', true], open: true, kids: [
-      { t: 'Single sign-on (SSO)', v: [false, false, true], dev: true },
-      { t: 'Two-factor login (2FA)', v: ALL, dev: true },
-      { t: 'Access permissions', v: PAID }
+      { t: 'Single Sign-on (SSO)', v: [false, false, true], dev: true },
+      { t: 'Two-factor Login (2FA)', v: ALL, dev: true },
+      { t: 'Access Permissions', v: PAID }
     ] }
   ];
   var FINE = '<p class="fine">Prices exclude GST.</p><p class="fine">* A connection fee applies, to cover setting up and maintaining the connection.</p>';
