@@ -72,6 +72,15 @@ checking against his main calendar. Then use Open booking page and copy the URL.
 Availability rules live in Google Calendar, not on this site, which is why no days
 or times are written into the page copy.
 
+## Small Works waitlist
+
+Every Waitlist button goes to the form at `small-works/#waitlist`, which asks for a
+full name and an email address. The form posts to a HubSpot form, and HubSpot makes
+or updates the contact. In `assets/js/site.js`, set `WAITLIST_FORM` to the ID of that
+HubSpot form. While it is empty, the form opens an email to support instead.
+The HubSpot form must have only Email as a required field, because someone may
+enter a single name.
+
 ## Deploying
 
 The site is static, so any of these work with no configuration.

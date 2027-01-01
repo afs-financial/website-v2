@@ -646,16 +646,62 @@
     ] }
   ];
   var FINE = '<p class="fine">Prices exclude GST.</p><p class="fine">* A connection fee applies, to cover setting up and maintaining the connection.</p>';
-  /* Small Works waitlist. The button under the Small Works heading goes to the
-     waitlist section on the Small Works page. The button there uses WAITLIST_URL
-     (a form's address). While that is empty, it opens an email with the questions
-     filled in. When Small Works opens, set WAITLIST to false and reword that page. */
+  /* Small Works waitlist. Every Waitlist button goes to the form on the Small
+     Works page. The form sends the name and email to a HubSpot form, which makes
+     the contact. WAITLIST_FORM is that form's ID. While it is empty, the form
+     opens an email with the details filled in instead. When Small Works opens,
+     set WAITLIST to false and reword that page. */
   var WAITLIST = true;
-  var WAITLIST_URL = '';
-  var WAITLIST_MAIL = 'mailto:support@afscommercial.com.au?subject=Small%20Works%20waitlist&body=Please%20add%20me%20to%20the%20Small%20Works%20waitlist.%0D%0A%0D%0AName%3A%0D%0AWhat%20I%20am%20building%3A%0D%0ARough%20budget%3A%0D%0AWhen%20I%20start%3A%0D%0A';
-  document.querySelectorAll('[data-waitlist]').forEach(function (a) {
-    a.href = WAITLIST_URL || WAITLIST_MAIL;
-    if (WAITLIST_URL) { a.target = '_blank'; a.rel = 'noopener'; }
+  var WAITLIST_FORM = '';
+  var WAITLIST_URL = 'https://api-ap1.hsforms.com/submissions/v3/integration/submit/443713746/';
+  document.querySelectorAll('[data-waitform]').forEach(function (form) {
+    var box = form.parentNode, msg = form.querySelector('[data-waitmsg]'), done = box.querySelector('[data-waitdone]');
+    var btn = form.querySelector('button'), nameEl = form.elements.fullname, mailEl = form.elements.email, busy = false;
+    var mailto = function (name, email) {
+      return 'mailto:support@afscommercial.com.au?subject=' + encodeURIComponent('Small Works waitlist') +
+        '&body=' + encodeURIComponent('Please add me to the Small Works waitlist.\r\n\r\nFull name: ' + name + '\r\nEmail address: ' + email);
+    };
+    var fail = function (text, el) {
+      msg.textContent = text;
+      if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); }
+    };
+    [nameEl, mailEl].forEach(function (el) {
+      el.addEventListener('input', function () { el.removeAttribute('aria-invalid'); msg.textContent = ''; });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) { return; }
+      var name = nameEl.value.trim().replace(/\s+/g, ' '), email = mailEl.value.trim();
+      msg.textContent = '';
+      if (!name) { fail('Please enter your full name.', nameEl); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fail('Please enter a valid email address.', mailEl); return; }
+      if (form.elements.website.value) { return; }
+      if (!WAITLIST_FORM) { window.location.href = mailto(name, email); return; }
+      var cut = name.indexOf(' '), first = cut < 0 ? name : name.slice(0, cut), last = cut < 0 ? '' : name.slice(cut + 1);
+      var fields = [{ objectTypeId: '0-1', name: 'email', value: email }, { objectTypeId: '0-1', name: 'firstname', value: first }];
+      if (last) { fields.push({ objectTypeId: '0-1', name: 'lastname', value: last }); }
+      busy = true; btn.disabled = true; btn.textContent = 'Sending';
+      var again = function () { busy = false; btn.disabled = false; btn.textContent = 'Join the waitlist'; };
+      fetch(WAITLIST_URL + WAITLIST_FORM, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: fields, context: { pageUri: window.location.href.split('#')[0], pageName: 'Small Works waitlist' } })
+      }).then(function (r) {
+        if (r.ok) {
+          done.querySelector('[data-waitname]').textContent = ', ' + first;
+          form.hidden = true; done.hidden = false; done.focus();
+          return;
+        }
+        return r.text().then(function (body) {
+          again();
+          if (/INVALID_EMAIL|BLOCKED_EMAIL/.test(body)) { fail('That email address was not accepted. Please check it or try another.', mailEl); return; }
+          throw new Error('rejected');
+        });
+      }).catch(function () {
+        again();
+        msg.textContent = 'That didn’t go through. Please try again, or ';
+        var a = document.createElement('a'); a.href = mailto(name, email); a.textContent = 'email us instead'; msg.appendChild(a); msg.appendChild(document.createTextNode('.'));
+      });
+    });
   });
   var TICK = '<span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg><span class="sr">Included</span></span>';
   var planCell = function (v, dev) {

@@ -84,7 +84,15 @@
   <div class="shell" style="position:relative;z-index:2"><div class="reveal">
     <h2 class="h-section">Small Works is still in production.</h2>
     <p class="closer__sub">Leave your details and we will tell you when it opens. It will be free for one project, up to $500,000.</p>
-    <div class="btn-row"><a class="btn btn--primary" data-waitlist href="#waitlist">Join the waitlist</a></div>
+    <form class="wform" data-waitform novalidate>
+      <label class="wform__f"><span>Full name</span><input type="text" name="fullname" autocomplete="name" maxlength="120" required></label>
+      <label class="wform__f"><span>Email address</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required></label>
+      <label class="wform__trap" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn--primary" type="submit">Join the waitlist</button>
+      <p class="wform__msg" role="alert" data-waitmsg></p>
+      <p class="wform__note">We’ll email you about Small Works. You can opt out at any time. <a href="../privacy/">Privacy policy</a></p>
+    </form>
+    <div class="wform__done" data-waitdone tabindex="-1" hidden><h3>You’re on the list.</h3><p>Thanks<span data-waitname></span>. We’ll email you when Small Works opens.</p></div>
   </div></div>
 </section>
 
