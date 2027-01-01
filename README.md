@@ -74,8 +74,8 @@ or times are written into the page copy.
 
 ## Small Works waitlist
 
-Every Waitlist button goes to the form at `small-works/#waitlist`, which asks for a
-full name and an email address. The form posts to a HubSpot form, and HubSpot makes
+Anything marked `data-waitlist` opens the waitlist pop-up, which asks for a full name
+and an email address. It does not show a place in the queue. The form posts to a HubSpot form, and HubSpot makes
 or updates the contact. In `assets/js/site.js`, set `WAITLIST_FORM` to the ID of that
 HubSpot form. While it is empty, the form opens an email to support instead.
 The HubSpot form must have only Email as a required field, because someone may

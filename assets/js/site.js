@@ -579,7 +579,7 @@
     { t: 'Cost', v: ['<b>Free</b>', 'From $99 a month', '$2,100 a seat a year'], cls: 'is-cost' },
     { t: 'Best for', v: ['Renovations and small jobs', 'Growing builders and trades', 'Larger companies and groups'] },
     { t: 'Live projects', v: ['1', 'Up to 10', 'Unlimited'] },
-    { t: 'Project size', v: ['Up to $500,000', 'Up to $5M each', 'Unlimited'] },
+    { t: 'Project value', v: ['Up to $750,000', 'Up to $5M each', 'Unlimited'] },
     { t: 'Companies', v: ['1 (as applicable)', '1', 'Unlimited'] },
     { t: 'Vendor Management', v: ALL },
     { t: 'Customer Management', v: PAID },
@@ -646,17 +646,47 @@
     ] }
   ];
   var FINE = '<p class="fine">Prices exclude GST.</p><p class="fine">* A connection fee applies, to cover setting up and maintaining the connection.</p>';
-  /* Small Works waitlist. Every Waitlist button goes to the form on the Small
-     Works page. The form sends the name and email to a HubSpot form, which makes
-     the contact. WAITLIST_FORM is that form's ID. While it is empty, the form
-     opens an email with the details filled in instead. When Small Works opens,
-     set WAITLIST to false and reword that page. */
+  /* Small Works waitlist. Anything marked data-waitlist opens this pop-up. It
+     sends the name and email to a HubSpot form, which makes the contact.
+     WAITLIST_FORM is that form's ID. While it is empty, the pop-up opens an
+     email with the details filled in instead. It never says where someone is in
+     the queue. When Small Works opens, set WAITLIST to false and reword that page. */
   var WAITLIST = true;
   var WAITLIST_FORM = '';
   var WAITLIST_URL = 'https://api-ap1.hsforms.com/submissions/v3/integration/submit/443713746/';
-  document.querySelectorAll('[data-waitform]').forEach(function (form) {
-    var box = form.parentNode, msg = form.querySelector('[data-waitmsg]'), done = box.querySelector('[data-waitdone]');
-    var btn = form.querySelector('button'), nameEl = form.elements.fullname, mailEl = form.elements.email, busy = false;
+  if (WAITLIST && window.HTMLDialogElement) { (function () {
+    var box = document.createElement('dialog');
+    box.className = 'wait';
+    box.setAttribute('aria-labelledby', 'wait-title');
+    box.innerHTML = '<button class="bubble__x wait__x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
+      '<form class="wform" novalidate><h2 id="wait-title">Join the Small Works waitlist</h2>' +
+      '<p class="wform__sub">Small Works is still in production. It will be free for one project, with a project value of up to $750,000.</p>' +
+      '<label class="wform__f"><span>Full name</span><input type="text" name="fullname" autocomplete="name" maxlength="120" required autofocus></label>' +
+      '<label class="wform__f"><span>Email address</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required></label>' +
+      '<label class="wform__trap" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>' +
+      '<p class="wform__msg" role="alert" data-waitmsg></p>' +
+      '<button class="btn btn--primary" type="submit">Join the waitlist</button>' +
+      '<p class="wform__note">We’ll email you about Small Works. You can opt out at any time. <a href="' + ROOT + 'privacy/">Privacy policy</a></p></form>' +
+      '<div class="wform__done" data-waitdone tabindex="-1" hidden><h2>You’re on the waitlist.</h2><p>Thanks<span data-waitname></span>. We’ll email you when Small Works opens.</p><button class="btn btn--primary" type="button" data-waitclose>Close</button></div>';
+    document.body.appendChild(box);
+    var form = box.querySelector('form'), msg = box.querySelector('[data-waitmsg]'), done = box.querySelector('[data-waitdone]');
+    var btn = form.querySelector('.btn'), nameEl = form.elements.fullname, mailEl = form.elements.email, busy = false;
+    var close = function () { box.close(); };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-waitlist]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) { return; }
+      e.preventDefault();
+      if (box.open) { return; }
+      if (!done.hidden) { form.reset(); done.hidden = true; form.hidden = false; }
+      msg.textContent = '';
+      box.showModal(); if (!form.hidden) { nameEl.focus(); }
+    });
+    box.querySelector('.wait__x').addEventListener('click', close);
+    box.querySelector('[data-waitclose]').addEventListener('click', close);
+    box.addEventListener('mousedown', function (e) { if (e.target === box) { close(); } });
+    box.querySelector('.wform__note a').addEventListener('click', function () {
+      document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
+    });
     var mailto = function (name, email) {
       return 'mailto:support@afscommercial.com.au?subject=' + encodeURIComponent('Small Works waitlist') +
         '&body=' + encodeURIComponent('Please add me to the Small Works waitlist.\r\n\r\nFull name: ' + name + '\r\nEmail address: ' + email);
@@ -688,7 +718,7 @@
       }).then(function (r) {
         if (r.ok) {
           done.querySelector('[data-waitname]').textContent = ', ' + first;
-          form.hidden = true; done.hidden = false; done.focus();
+          again(); form.hidden = true; done.hidden = false; done.focus();
           return;
         }
         return r.text().then(function (body) {
@@ -702,7 +732,7 @@
         var a = document.createElement('a'); a.href = mailto(name, email); a.textContent = 'email us instead'; msg.appendChild(a); msg.appendChild(document.createTextNode('.'));
       });
     });
-  });
+  })(); }
   var TICK = '<span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg><span class="sr">Included</span></span>';
   var planCell = function (v, dev) {
     if (dev && SHOW_DEV && (v === true || v === '*')) { return '<span class="lim">In development</span>'; }
@@ -723,7 +753,7 @@
   };
   var planTable = function () {
     return '<table class="ptable"><thead><tr><th scope="col"><span class="sr">Feature</span></th>' + PLANS.map(function (p) {
-      return '<th scope="col"><a href="' + ROOT + p.key + '/">' + p.name + '</a>' + (WAITLIST && p.key === 'small-works' ? '<a class="waitbtn" href="' + ROOT + 'small-works/#waitlist">Waitlist</a>' : '') + '</th>';
+      return '<th scope="col"><a href="' + ROOT + p.key + '/">' + p.name + '</a>' + (WAITLIST && p.key === 'small-works' ? '<a class="waitbtn" data-waitlist href="' + ROOT + 'small-works/#waitlist">Waitlist</a>' : '') + '</th>';
     }).join('') + '</tr></thead><tbody>' + planRows(PLAN_ROWS, 0, '') + '</tbody></table>';
   };
   /* A row shows when every row above it in its section is open */
@@ -802,7 +832,7 @@
     bubble.querySelector('.bubble__x').addEventListener('click', closeBubble);
     bubble.addEventListener('cancel', function (e) { e.preventDefault(); closeBubble(); });
     bubble.addEventListener('click', function (e) { if (e.target === bubble) { closeBubble(); } });
-    bubble.querySelectorAll('a').forEach(function (a) {
+    bubble.querySelectorAll('a:not([data-waitlist])').forEach(function (a) {
       a.addEventListener('click', function () {
         try { window.sessionStorage.setItem(SEEN, '1'); } catch (e) { /* storage off */ }
         bubble.close(); lightPricing(false);
