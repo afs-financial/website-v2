@@ -1,6 +1,6 @@
 /* The Small Works house: a renovation that builds itself, stage by stage.
    three.min.js (MIT licence) draws it. Everything below is plain code to edit.
-   Costs are the made-up Banksia Street project, excluding GST. */
+   Costs are the made-up Banksia Street project, including GST. */
 (function () {
   'use strict';
   var box = document.querySelector('[data-house]');
@@ -8,15 +8,15 @@
 
   /* name, starts at (seconds), cost so far when it finishes */
   var STAGES = [
-    ['Before you start', 0, 0],
-    ['Strip out', 1.2, 26300],
-    ['Slab and frame', 3.6, 69050],
-    ['Roof, walls and windows', 7, 121450],
-    ['Kitchen and bathroom', 10.4, 225450],
-    ['Floors and paint', 13, 250450],
-    ['Deck and garden', 15, 274750]
+    ['Before you start', 0, 0, 290000],
+    ['Strip out', 1.2, 26300, 288300],
+    ['Slab and frame', 3.6, 69050, 287900],
+    ['Roof, walls and windows', 7, 121450, 285700],
+    ['Kitchen and bathroom', 10.4, 225450, 285700],
+    ['Floors and paint', 13, 250450, 285700],
+    ['Deck and garden', 15, 274750, 285700]
   ];
-  var END = 18.4, FORECAST = 285700, FINAL = 274750;
+  var END = 18.4, FINAL = 274750;
 
   var el = function (s) { return box.querySelector(s); };
   var money = function (n) { return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ','); };
@@ -31,7 +31,7 @@
     var cost = from + (STAGES[k][2] - from) * p, name = done ? 'Finished' : STAGES[k][0];
     if (ui.stage.textContent !== name) { ui.stage.textContent = name; }
     ui.cost.textContent = money(cost);
-    ui.ffc.textContent = money(done ? FINAL : FORECAST);
+    ui.ffc.textContent = money(done ? FINAL : STAGES[k][3]);
     ui.bar.style.width = (cost / 290000 * 100) + '%';
     ui.note.textContent = done ? 'Balanced. $15,250 under budget.' : 'Budget $290,000';
     box.classList.toggle('is-done', done);

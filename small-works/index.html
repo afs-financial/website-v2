@@ -35,8 +35,8 @@
     <div class="house__read">
       <div class="house__top"><b data-h-stage>Before you start</b><button type="button" data-h-again>Build it again</button></div>
       <div class="house__bar"><i data-h-bar></i></div>
-      <dl><div><dt>Cost so far</dt><dd data-h-cost>$0</dd></div><div><dt>Forecast final cost</dt><dd data-h-ffc>$285,700</dd></div></dl>
-      <p class="house__note"><span data-h-note>Budget $290,000</span><span>Made-up project, excluding GST</span></p>
+      <dl><div><dt>Cost so far</dt><dd data-h-cost>$0</dd></div><div><dt>Forecast final cost</dt><dd data-h-ffc>$290,000</dd></div></dl>
+      <p class="house__note"><span data-h-note>Budget $290,000</span><span>Made-up project, including GST</span></p>
     </div>
   </div>
 </section>
@@ -47,15 +47,17 @@
 </section>
 <section class="section section--tint section--pt-tight section--pb-tight" id="example">
   <div class="shell">
-    <div class="reveal"><h2 class="h-section">Try it on a renovation.</h2><p class="body body--lead measure">Banksia Street is a new kitchen, bathroom and deck with a budget of $290,000. Press what happens next and watch the forecast.</p></div>
-    <div class="demo" data-demo>
-      <div class="demo__ev"><button type="button" data-ev="rot" aria-pressed="false"><span class="demo__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span><b>The floor frame is rotten</b><span>The carpenter needs $4,850 to replace it.</span></button><button type="button" data-ev="stone" aria-pressed="false"><span class="demo__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span><b>You fall for a better benchtop</b><span>The stone you want is $6,200 more.</span></button><button type="button" data-ev="tiler" aria-pressed="false"><span class="demo__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span><b>The tiler’s quote comes in low</b><span>It is $1,900 less than you allowed.</span></button></div>
-      <div class="demo__out">
-        <dl class="demo__big"><div><dt>Forecast final cost</dt><dd data-ffc></dd></div><div><dt>Under budget by</dt><dd data-under></dd></div><div><dt>Contingency left</dt><dd data-con></dd></div></dl>
-        <p class="demo__say" data-say aria-live="polite"></p>
-        <ul class="bars" data-bars></ul>
-        <p class="fine">Made-up project. Figures exclude GST.</p>
+    <div class="reveal"><h2 class="h-section">Try it on a renovation.</h2><p class="body body--lead measure">This is the house you just watched being built, with a budget of $290,000. Press a stage to see the money move.</p></div>
+    <div class="pc" data-pc>
+      <div class="pc__steps" data-pc-steps role="group" aria-label="Stages of the project"></div>
+      <div class="pc__say"><p data-pc-say aria-live="polite"></p><button type="button" data-pc-play>Play</button></div>
+      <div class="pc__win">
+        <div class="pc__top"><span>Projects</span><i>›</i><span>Banksia Street</span><i>›</i><b>Project Cost Control</b></div>
+        <dl class="pc__kpi"><div><dt>Adjusted budget</dt><dd data-k="b"></dd></div><div><dt>Forecast final cost</dt><dd data-k="f"></dd></div><div><dt>Variance</dt><dd data-k="v"></dd></div><div><dt>Paid to date</dt><dd data-k="p"></dd></div></dl>
+        <ul class="pc__key"><li class="is-u"><b>Uncommitted</b> nothing signed, held at budget</li><li class="is-f"><b>Forecast</b> what you now expect to pay</li><li class="is-c"><b>Committed</b> signed, not paid yet</li><li class="is-p"><b>Paid to date</b></li></ul>
+        <table class="pc__t"><thead><tr><th scope="col">Description</th><th scope="col">Adjusted budget</th><th scope="col"><span class="pc__mark">Budget</span><span class="sr">Progress</span></th><th scope="col">Forecast final cost</th><th scope="col">Variance</th></tr></thead><tbody data-pc-rows></tbody></table>
       </div>
+      <p class="fine">Made-up project. Figures include GST. A simplified picture of the Project Cost Control screen in AFS.</p>
     </div>
   </div>
 </section>
