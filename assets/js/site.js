@@ -652,7 +652,7 @@
      email with the details filled in instead. It never says where someone is in
      the queue. When Small Works opens, set WAITLIST to false and reword that page. */
   var WAITLIST = true;
-  var WAITLIST_FORM = '';
+  var WAITLIST_FORM = 'e339968d-00c8-4684-87be-a0519abd5e8e';
   var WAITLIST_URL = 'https://api-ap1.hsforms.com/submissions/v3/integration/submit/443713746/';
   if (WAITLIST && window.HTMLDialogElement) { (function () {
     var box = document.createElement('dialog');
