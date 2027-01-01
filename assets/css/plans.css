@@ -297,20 +297,15 @@
 .wform__msg a,.wform__note a{color:inherit;text-decoration:underline}
 .wform__done{outline:none}
 /* Small Works example, drawn like the Project Cost Control screen */
-.pc{--p:#16804A;--c:#1B3A6B;--f:#D4880F;--u:#7AB6F5;--line:84%;margin-top:clamp(1.75rem,3vw,2.5rem)}
-.pc__steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.pc__steps button{position:relative;display:grid;justify-items:center;align-content:start;gap:.55rem;padding:.4rem .3rem;border:0;background:none;cursor:pointer;font-family:var(--pjs);font-weight:600;font-size:.875rem;line-height:1.25;color:var(--slate-500)}
-.pc__steps button::before{content:"";position:absolute;top:calc(.4rem + 10px);left:-50%;width:100%;height:4px;background:var(--slate-200);transition:background-color .4s ease}
-.pc__steps button:first-child::before{display:none}
-.pc__steps i{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;border:4px solid var(--slate-200);background:var(--white);transition:all .3s ease}
-.pc__steps .is-done i{border-color:var(--p);background:var(--p)}
-.pc__steps .is-done::before,.pc__steps [aria-current]::before{background:var(--p)}
-.pc__steps [aria-current] i{border-color:var(--p);box-shadow:0 0 0 5px rgba(22,128,74,.18)}
-.pc__steps [aria-current],.pc__steps button:hover{color:var(--navy-800)}
-.pc__say{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;min-height:4.2rem;margin:1rem 0}
-.pc__say p{max-width:72ch;font-size:1.0625rem;line-height:1.5;color:var(--navy-800)}
-.pc__say button{flex:none;min-width:6.5rem;height:44px;padding:0 1.1rem;border:1.5px solid var(--slate-300);border-radius:8px;background:var(--white);font-family:var(--pjs);font-weight:600;font-size:.9375rem;color:var(--navy-800);cursor:pointer}
-.pc__say button:hover{border-color:var(--blue-500)}
+.pc{--p:#16804A;--c:#1B3A6B;--f:#D4880F;--u:#7AB6F5;margin-top:clamp(1.75rem,3vw,2.5rem)}
+.pc__run{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem}
+.pc__line{position:relative;flex:1;height:8px;border-radius:4px;background:var(--slate-200)}
+.pc__line i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--p)}
+.pc__line input{position:absolute;inset:-18px 0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer}
+.pc__line:focus-within{outline:3px solid var(--blue-300);outline-offset:4px}
+.pc__run button{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--slate-500);cursor:pointer}
+.pc__run button:hover{color:var(--navy-800);background:var(--slate-200)}
+.pc__run svg{width:22px;height:22px;fill:currentColor}
 .pc__win{border-radius:16px;overflow:hidden;background:var(--slate-100);box-shadow:0 30px 60px -36px rgba(10,22,40,.5),0 0 0 1px var(--slate-200)}
 .pc__top{display:flex;gap:.6rem;align-items:center;padding:.85rem 1.25rem;background:var(--white);border-bottom:1px solid var(--slate-200);font-size:.875rem;color:var(--slate-500)}
 .pc__top i{font-style:normal}.pc__top b{font-weight:500;color:var(--navy-800)}
@@ -330,20 +325,11 @@
 .pc__t tbody tr:last-child > *{border-bottom:0}
 .pc__t .is-total > *{background:#F3F4F6;font-weight:700}
 .pc__t tr > :nth-child(3){position:relative;padding-inline:.5rem}
-.pc__mark{position:absolute;bottom:.5rem;left:calc(.5rem + (100% - 1rem)*.84);transform:translateX(-50%);color:var(--slate-500);font-weight:500}
 .pc__bar{position:relative;display:flex;height:16px}
-.pc__bar::after{content:"";position:absolute;top:-10px;bottom:-10px;left:var(--line);width:2px;margin-left:-1px;background:var(--navy-800);opacity:.55}
-.pc__bar i{flex:none;height:100%;background:var(--k);transition:width .8s cubic-bezier(.4,0,.2,1)}
+.pc__bar i{flex:none;height:100%;background:var(--k)}
 .pc__bar i:first-child{border-radius:4px 0 0 4px}
 .pc__t .is-over{color:#C4342D;font-weight:700}.pc__t .is-under{color:var(--p)}
-.pc__t .is-new{animation:pcnew 1.6s ease-out}
-@keyframes pcnew{0%,35%{background:#FFF3C4}}
-.pc .fine{margin-top:.9rem}
-@media (prefers-reduced-motion:reduce){.pc__bar i{transition:none}.pc__t .is-new{animation:none}}
 @media (max-width:760px){
-  .pc__steps span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .pc__steps button{min-height:44px}
-  .pc__say{align-items:flex-start;min-height:8.5rem;gap:1rem}.pc__say p{font-size:1rem}.pc__say button{min-width:5rem;padding:0 .7rem}
   .pc__kpi{grid-template-columns:1fr 1fr;gap:.6rem;padding:.9rem}.pc__kpi div{padding:.6rem .75rem}.pc__kpi dt{font-size:.6875rem;letter-spacing:.03em}.pc__kpi dd{font-size:1.125rem}
   .pc__top{padding:.75rem .9rem;font-size:.8125rem}.pc__key{padding:0 .9rem .8rem;flex-direction:column}
   .pc__t{display:block;width:auto;margin:0 .9rem .9rem}.pc__t thead{display:none}.pc__t tbody{display:block}
@@ -352,5 +338,4 @@
   .pc__t tr > :nth-child(n){width:auto;padding:0;border:0;background:none}
   .pc__t tr > :nth-child(5){grid-area:1/2}.pc__t tr > :nth-child(3){grid-area:2/1/3/3;padding:.5rem 0}.pc__t tr > :nth-child(4){grid-area:3/2}
   .pc__t tr > :nth-child(2){grid-area:3/1;text-align:left}.pc__t td[data-l]{font-size:.8125rem;font-weight:500}.pc__t td[data-l]::before{content:attr(data-l) " ";color:var(--slate-500)}
-  .pc__bar::after{top:-4px;bottom:-4px}
 }

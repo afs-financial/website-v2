@@ -47,17 +47,15 @@
 </section>
 <section class="section section--tint section--pt-tight section--pb-tight" id="example">
   <div class="shell">
-    <div class="reveal"><h2 class="h-section">Try it on a renovation.</h2><p class="body body--lead measure">This is the house you just watched being built, with a budget of $290,000. Press a stage to see the money move.</p></div>
+    <div class="reveal"><h2 class="h-section">Example Renovation</h2></div>
     <div class="pc" data-pc>
-      <div class="pc__steps" data-pc-steps role="group" aria-label="Stages of the project"></div>
-      <div class="pc__say"><p data-pc-say aria-live="polite"></p><button type="button" data-pc-play>Play</button></div>
+      <div class="pc__run"><div class="pc__line"><i data-pc-fill></i><input type="range" min="0" max="1000" value="0" step="1" aria-label="Progress of the project" data-pc-drag></div><button type="button" data-pc-play aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-pc-icon d=""/></svg></button></div>
       <div class="pc__win">
         <div class="pc__top"><span>Projects</span><i>›</i><span>Banksia Street</span><i>›</i><b>Project Cost Control</b></div>
         <dl class="pc__kpi"><div><dt>Adjusted budget</dt><dd data-k="b"></dd></div><div><dt>Forecast final cost</dt><dd data-k="f"></dd></div><div><dt>Variance</dt><dd data-k="v"></dd></div><div><dt>Paid to date</dt><dd data-k="p"></dd></div></dl>
-        <ul class="pc__key"><li class="is-u"><b>Uncommitted</b> nothing signed, held at budget</li><li class="is-f"><b>Forecast</b> what you now expect to pay</li><li class="is-c"><b>Committed</b> signed, not paid yet</li><li class="is-p"><b>Paid to date</b></li></ul>
-        <table class="pc__t"><thead><tr><th scope="col">Description</th><th scope="col">Adjusted budget</th><th scope="col"><span class="pc__mark">Budget</span><span class="sr">Progress</span></th><th scope="col">Forecast final cost</th><th scope="col">Variance</th></tr></thead><tbody data-pc-rows></tbody></table>
+        <ul class="pc__key"><li class="is-u"><b>Uncommitted</b></li><li class="is-f"><b>Forecast</b> what you now expect to pay</li><li class="is-c"><b>Committed</b> signed, not paid yet</li><li class="is-p"><b>Paid to date</b></li></ul>
+        <table class="pc__t"><thead><tr><th scope="col">Description</th><th scope="col">Adjusted budget</th><th scope="col"><span class="sr">Progress</span></th><th scope="col">Forecast final cost</th><th scope="col">Variance</th></tr></thead><tbody data-pc-rows></tbody></table>
       </div>
-      <p class="fine">Made-up project. Figures include GST. A simplified picture of the Project Cost Control screen in AFS.</p>
     </div>
   </div>
 </section>
