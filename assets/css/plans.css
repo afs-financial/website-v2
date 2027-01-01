@@ -351,3 +351,20 @@
 }
 /* Free trial line under the Business buttons */
 .trialnote{margin-top:1rem;font-family:var(--dm);font-size:.9375rem;color:var(--blue-200)}
+/* Two-way accounting connection, on the Business page */
+.flow{margin-top:clamp(2rem,4vw,3rem)}
+.flow svg{display:block;width:100%;height:auto;overflow:visible}
+.flow__m{display:none!important;max-width:420px;margin-inline:auto}
+.flow .nd{fill:var(--white);stroke:var(--slate-300);stroke-width:1.5}
+.flow .nd--afs{fill:var(--navy-800);stroke:none}
+.flow text{text-anchor:middle;font-family:var(--pjs)}
+.flow .nd__n{font-weight:700;font-size:44px;letter-spacing:-.03em;fill:var(--white)}.flow .nd__dot{fill:var(--blue-400)}
+.flow .nd__s{font-family:var(--dm);font-size:17px;fill:var(--blue-200)}
+.flow .nd__t{font-weight:700;font-size:24px;fill:var(--navy-800)}
+.flow .fl{font-weight:600;font-size:19px}.flow .fl--out{fill:#1F66B8}.flow .fl--in{fill:var(--success)}
+.flow .lk{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:0 16;animation:lk 1s linear infinite}
+.flow .lk--out{stroke:var(--blue-500)}.flow .lk--in{stroke:var(--success);animation-direction:reverse}
+@keyframes lk{to{stroke-dashoffset:-16}}
+.flow__note{margin-top:1.75rem}
+@media (max-width:760px){.flow__w{display:none!important}.flow svg.flow__m{display:block!important}.flow__m .nd__n{font-size:36px}.flow__m .nd__t{font-size:17px}.flow__m .nd__s{font-size:15px}.flow__m .fl{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.flow .lk{animation:none}}
