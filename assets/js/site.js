@@ -579,7 +579,7 @@
     { t: 'Cost', v: ['<b>Free</b>', 'From $99 a month', '$2,100 a seat a year'], cls: 'is-cost' },
     { t: 'Best for', v: ['Renovations and small jobs', 'Growing builders and trades', 'Larger companies and groups'] },
     { t: 'Live projects', v: ['1', 'Up to 10', 'Unlimited'] },
-    { t: 'Project value', v: ['Up to $750,000', 'Up to $5M each', 'Unlimited'] },
+    { t: 'Project value', v: ['Up to $750,000 inc GST', 'Up to $5M each ex GST', 'Unlimited'] },
     { t: 'Companies', v: ['1 (as applicable)', '1', 'Unlimited'] },
     { t: 'Vendor Management', v: ALL },
     { t: 'Customer Management', v: PAID },
@@ -660,7 +660,7 @@
     box.setAttribute('aria-labelledby', 'wait-title');
     box.innerHTML = '<button class="bubble__x wait__x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
       '<form class="wform" novalidate><h2 id="wait-title">Join the Small Works waitlist</h2>' +
-      '<p class="wform__sub">Small Works is still in production. It will be free for one project, with a project value of up to $750,000.</p>' +
+      '<p class="wform__sub">Small Works is still in production. It will be free for one project, with a project value of up to $750,000 including GST.</p>' +
       '<label class="wform__f"><span>Full name</span><input type="text" name="fullname" autocomplete="name" maxlength="120" required autofocus></label>' +
       '<label class="wform__f"><span>Email address</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required></label>' +
       '<label class="wform__trap" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>' +
