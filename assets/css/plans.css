@@ -349,3 +349,5 @@
   .gets th[scope=rowgroup]{font-size:1.125rem}
   .gets tbody tr > th[scope=row]{margin-top:.75rem;padding-left:0;text-indent:0}.gets tbody tr > td{margin-top:.1rem;padding-left:2.1em}
 }
+/* Free trial line under the Business buttons */
+.trialnote{margin-top:1rem;font-family:var(--dm);font-size:.9375rem;color:var(--blue-200)}
