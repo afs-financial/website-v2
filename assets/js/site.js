@@ -860,6 +860,30 @@
     });
   });
 
+  /* Screens that roll across: each one holds still, then the next slides in from the
+     right. It waits while the pointer is on it, off screen, or paused. */
+  document.querySelectorAll('[data-roll]').forEach(function (root) {
+    var HOLD = 4500, track = root.querySelector('[data-roll-track]'), names = root.querySelectorAll('[data-roll-to]');
+    var btn = root.querySelector('[data-roll-pause]'), count = track.children.length, at = 0, timer = 0, seen = false, over = false;
+    var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* a copy of the first screen at the end, so the last one rolls on to it */
+    var copy = track.children[0].cloneNode(); copy.alt = ''; track.appendChild(copy);
+    var put = function (n, move) { track.classList.toggle('is-moving', move); track.style.transform = 'translateX(' + -100 * n + '%)'; };
+    var mark = function () { names.forEach(function (b, i) { if (i === at % count) { b.setAttribute('aria-current', 'true'); } else { b.removeAttribute('aria-current'); } }); };
+    var plan = function () { window.clearTimeout(timer); if (seen && !paused && !over) { timer = window.setTimeout(function () { go(at + 1); }, HOLD); } };
+    var go = function (n) {
+      if (at === count) { at = 0; if (n > count) { n -= count; } put(0, false); track.getBoundingClientRect(); }
+      at = n; put(at, true); mark(); plan();
+    };
+    var label = function () { btn.setAttribute('aria-label', paused ? 'Play the screens' : 'Pause the screens'); btn.firstElementChild.innerHTML = paused ? '<path d="M8 5v14l11-7z"/>' : '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>'; };
+    names.forEach(function (b, i) { b.addEventListener('click', function () { go(i); }); });
+    btn.addEventListener('click', function () { paused = !paused; label(); plan(); });
+    track.parentNode.addEventListener('mouseenter', function () { over = true; plan(); });
+    track.parentNode.addEventListener('mouseleave', function () { over = false; plan(); });
+    label(); mark();
+    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; plan(); }, { threshold: 0.3 }).observe(track.parentNode);
+  });
+
   /* ------------------------------------------------------------------- Booking */
   if (BOOKING_URL) {
     document.querySelectorAll('[data-book]').forEach(function (a) {
