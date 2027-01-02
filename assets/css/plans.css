@@ -453,3 +453,6 @@
 .closer--btns{padding-block:clamp(2.5rem,5vw,4rem)}.closer--btns :is(.btn-row,.closer__cta,.hero__cta){margin-top:0}
 .ways--two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
 @media (max-width:860px){.ways--two{grid-template-columns:1fr}}
+.ptable th .indev{margin-left:.5rem}.ptable tbody th a{color:var(--navy-800);text-decoration:underline;text-decoration-color:var(--blue-300);text-underline-offset:3px}
+@media (max-width:640px){.ptable th .indev{display:table;margin:.2rem 0 0;padding:0 .35rem;font-size:.6875rem}}
+.gets th[scope=rowgroup] a{font:inherit;color:var(--navy-800);text-decoration:underline;text-decoration-color:var(--blue-300);text-decoration-thickness:2px;text-underline-offset:4px}.gets th[scope=rowgroup] a:hover{color:#1F66B8}

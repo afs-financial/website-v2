@@ -643,6 +643,7 @@
       { t: 'Company Cashflow', v: PAID },
       { t: 'Enterprise Cashflow', v: [false, false, true] }
     ] },
+    { t: '<a href="' + ROOT + 'auto-balance/">Auto-balance</a><em class="indev">In development</em>', v: ALL },
     { t: 'AI', v: ['Partial', true, true], open: true, kids: [
       { t: 'AI Control', v: ALL },
       { t: 'Your Own AI', v: [true, '*', '*'], dev: true },
