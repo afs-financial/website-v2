@@ -81,12 +81,12 @@
       }
     },
     {
-      key: 'enterprise', label: 'Enterprise', href: 'enterprise/', keys: ['enterprise', 'auto-balance'],
+      key: 'enterprise', label: 'Enterprise', href: 'enterprise/', keys: ['enterprise'],
       menu: {
-        spotlight: { label: 'Auto-balance', icon: 'balance', href: 'auto-balance/', cta: 'See how it works' },
+        spotlight: { label: 'Enterprise overview', icon: 'org', href: 'enterprise/', cta: '$2,100 a seat a year' },
         groups: [
           {
-            title: 'Enterprise overview', href: 'enterprise/',
+            title: 'Your organisation',
             items: [
               { label: 'Automation in Four Layers', icon: 'balance', href: 'enterprise/#platform' },
               { label: 'Organisational Architecture', icon: 'org', href: 'enterprise/#organisational-architecture' },
@@ -99,10 +99,23 @@
         ]
       }
     },
-    { key: 'consulting', label: 'Consulting', href: 'consulting/' },
-    { key: 'resources', label: 'Resources', href: 'resources/' },
+    { key: 'auto-balance', label: 'Auto-balance', href: 'auto-balance/' },
     { key: 'pricing',   label: 'Pricing',   href: 'pricing/' },
-    { key: 'about',     label: 'About',     href: 'about/' }
+    {
+      key: 'about', label: 'About', href: 'about/', keys: ['about', 'consulting', 'resources'],
+      menu: {
+        spotlight: { label: 'About AFS', icon: 'entity', href: 'about/', cta: 'Our story and team' },
+        groups: [
+          {
+            title: 'More from AFS',
+            items: [
+              { label: 'Consulting', icon: 'clipboard', href: 'consulting/' },
+              { label: 'Resources', icon: 'custom', href: 'resources/' }
+            ]
+          }
+        ]
+      }
+    }
   ];
   var MAILTO = 'mailto:support@afscommercial.com.au?subject=Book%20a%20Demo&amp;body=Name%3A%0D%0ACompany%3A%0D%0ARole%3A%0D%0APhone%3A%0D%0APreferred%20time%3A%0D%0A';
 
