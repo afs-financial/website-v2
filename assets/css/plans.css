@@ -424,3 +424,21 @@
 @media (max-width:860px){.conn ul{grid-template-columns:1fr 1fr}}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Features table with sections that open and close (Business) */
+.foldhead{display:flex;align-items:end;justify-content:space-between;gap:1rem}
+.foldall{flex:none;min-height:44px;padding:0 .25rem;border:0;background:none;font-family:var(--pjs);font-weight:600;font-size:1rem;color:#1F66B8;cursor:pointer}.foldall:hover{text-decoration:underline}.foldall[hidden]{display:none}
+.gets--fold tbody{scroll-margin-top:110px}
+.gets--fold tbody tr + tr > *{border-top-color:var(--slate-200)}
+.gets .fold{display:flex;align-items:flex-start;width:100%;margin:-.7rem 0;padding:.7rem .5rem .7rem 0;border:0;background:none;font:inherit;text-align:left;color:inherit;cursor:pointer}
+.gets .fold:hover{color:#1F66B8}
+.gets .fold::after{content:"";flex:none;width:8px;height:8px;margin:.5em .25rem 0 .7rem;border:solid var(--slate-500);border-width:0 2px 2px 0;transform:rotate(-135deg) translate(-3px,-3px);transition:transform .2s}
+.gets .is-closed .fold::after{transform:rotate(45deg)}
+.gets .is-closed tr:not(:first-child),.gets .is-closed th[scope=row],.gets .is-closed td{display:none}
+.indev{display:inline-block;margin-left:.5rem;padding:.1rem .5rem;border-radius:5px;background:var(--slate-200);font-style:normal;font-weight:600;font-size:.75rem;line-height:1.5;text-indent:0;white-space:nowrap;color:var(--slate-700)}
+@media (max-width:760px){.foldhead{align-items:center}.gets .fold{justify-content:flex-start;margin:0;padding:.35rem 0;min-height:44px;align-items:center}.gets .fold::after{margin:0 .4rem 0 auto}.gets--fold tbody{padding:.5rem 0}}
+.steps4 > .signup-note{grid-column:1/-1;padding:0;background:none;box-shadow:none;text-align:center;color:var(--slate-700)}
+.gets--fold{table-layout:fixed}.gets--fold thead th:nth-child(1){width:24%}.gets--fold thead th:nth-child(2){width:31%}
+.gets--fold th[scope=rowgroup] span{min-width:1.9em}.gets--fold th[scope=row] span{min-width:2.5em}
+.gets--fold th[scope=row]{padding-left:3.5em;text-indent:-2.5em}.foldhead .h-section{margin-bottom:0}
+@media (max-width:760px){.gets--fold tbody tr > td{padding-left:2.5em}}
