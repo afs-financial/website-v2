@@ -860,28 +860,39 @@
     });
   });
 
-  /* Screens that roll across: each one holds still, then the next slides in from the
-     right. It waits while the pointer is on it, off screen, or paused. */
-  document.querySelectorAll('[data-roll]').forEach(function (root) {
-    var HOLD = 4500, track = root.querySelector('[data-roll-track]'), names = root.querySelectorAll('[data-roll-to]');
-    var btn = root.querySelector('[data-roll-pause]'), count = track.children.length, at = 0, timer = 0, seen = false, over = false;
+  /* Screens on a circle seen from the front. Each stops at the front, then swings left
+     and away to the back while the next comes round from the right. It waits while the
+     pointer is on it, off screen, or paused. */
+  document.querySelectorAll('[data-ring]').forEach(function (root) {
+    var HOLD = 3.2, TURN = 1.6, stage = root.querySelector('.ring__stage'), cards = root.querySelectorAll('.ring__card'), btn = root.querySelector('[data-ring-pause]');
+    var n = cards.length, clock = 0, last = 0, frame = 0, seen = false, over = false;
     var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /* a copy of the first screen at the end, so the last one rolls on to it */
-    var copy = track.children[0].cloneNode(); copy.alt = ''; track.appendChild(copy);
-    var put = function (n, move) { track.classList.toggle('is-moving', move); track.style.transform = 'translateX(' + -100 * n + '%)'; };
-    var mark = function () { names.forEach(function (b, i) { if (i === at % count) { b.setAttribute('aria-current', 'true'); } else { b.removeAttribute('aria-current'); } }); };
-    var plan = function () { window.clearTimeout(timer); if (seen && !paused && !over) { timer = window.setTimeout(function () { go(at + 1); }, HOLD); } };
-    var go = function (n) {
-      if (at === count) { at = 0; if (n > count) { n -= count; } put(0, false); track.getBoundingClientRect(); }
-      at = n; put(at, true); mark(); plan();
+    var draw = function (t) {
+      var step = Math.floor(t / (HOLD + TURN)), k = Math.max(0, (t - step * (HOLD + TURN) - HOLD) / TURN), w = stage.clientWidth, cw = cards[0].offsetWidth;
+      var turn = step + (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+      cards.forEach(function (c, i) {
+        var a = (i - turn) / n * 2 * Math.PI, side = Math.sin(a), back = (1 - Math.cos(a)) / 2;
+        c.style.transform = 'translateX(-50%) translate3d(' + side * (w * 0.34 + cw * 0.28) + 'px,' + -back * cw * 0.36 + 'px,' + -back * 1500 + 'px) rotateY(' + -side * 24 + 'deg)';
+        c.style.zIndex = Math.round((1 - back) * 100); c.style.setProperty('--far', (back * 0.6).toFixed(3));
+      });
     };
+    var tick = function (now) {
+      frame = 0;
+      if (!seen || paused) { return; }
+      var d = Math.min(0.05, (now - last) / 1000), into = clock % (HOLD + TURN); last = now;
+      /* a pointer on the screens stops the next turn, but never one already moving */
+      if (!over || into >= HOLD) { clock = (clock + d) % (n * (HOLD + TURN)); draw(clock); }
+      run();
+    };
+    var run = function () { if (!frame && seen && !paused) { frame = window.requestAnimationFrame(tick); } };
     var label = function () { btn.setAttribute('aria-label', paused ? 'Play the screens' : 'Pause the screens'); btn.firstElementChild.innerHTML = paused ? '<path d="M8 5v14l11-7z"/>' : '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>'; };
-    names.forEach(function (b, i) { b.addEventListener('click', function () { go(i); }); });
-    btn.addEventListener('click', function () { paused = !paused; label(); plan(); });
-    track.parentNode.addEventListener('mouseenter', function () { over = true; plan(); });
-    track.parentNode.addEventListener('mouseleave', function () { over = false; plan(); });
-    label(); mark();
-    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; plan(); }, { threshold: 0.3 }).observe(track.parentNode);
+    btn.addEventListener('click', function () { paused = !paused; label(); last = performance.now(); run(); });
+    stage.addEventListener('mouseenter', function () { over = true; });
+    stage.addEventListener('mouseleave', function () { over = false; });
+    window.addEventListener('resize', function () { draw(clock); });
+    root.classList.add('is-live'); label(); draw(0);
+    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) { draw(clock); last = performance.now(); run(); } }, { threshold: 0.25 }).observe(stage);
+    root.ringAt = function (t) { paused = true; clock = t; draw(t); };
   });
 
   /* ------------------------------------------------------------------- Booking */
