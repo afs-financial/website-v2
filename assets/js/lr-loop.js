@@ -109,7 +109,7 @@
     q('.ct').textContent=M2(S[iT]);q('.ctd2').textContent=`${dl(td)}, reconciled`;q('.nin').textContent='+'+M2(ins);q('.nout').textContent='−'+M2(-outs).slice(1);
     q('.low').textContent=M2(low);q('.lowd').textContent=`${dl(lowd)}, never below zero`;q('.cll').textContent='Closing · '+dl(td+42);q('.cls').textContent=M2(S[td+42-D0]);
   }
-  const fit=()=>{st.style.transform=`scale(${root.clientWidth/W})`;};fit();window.addEventListener('resize',fit);
+  const fit=()=>{st.style.transform=`scale(${root.clientWidth/W})`;};fit();new ResizeObserver(fit).observe(root);
   window.__lrRender=render;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){render(0);return;}
   const LEN=DAYS*SPD+HOLD;let t0=null,vis=true;
