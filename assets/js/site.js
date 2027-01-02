@@ -868,12 +868,14 @@
     var n = cards.length, clock = 0, last = 0, frame = 0, seen = false, over = false;
     var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var draw = function (t) {
-      var step = Math.floor(t / (HOLD + TURN)), k = Math.max(0, (t - step * (HOLD + TURN) - HOLD) / TURN), w = stage.clientWidth, cw = cards[0].offsetWidth;
+      var step = Math.floor(t / (HOLD + TURN)), k = Math.max(0, (t - step * (HOLD + TURN) - HOLD) / TURN), cw = cards[0].offsetWidth;
       var turn = step + (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
       cards.forEach(function (c, i) {
         var a = (i - turn) / n * 2 * Math.PI, side = Math.sin(a), back = (1 - Math.cos(a)) / 2;
-        c.style.transform = 'translateX(-50%) translate3d(' + side * (w * 0.34 + cw * 0.28) + 'px,' + -back * cw * 0.36 + 'px,' + -back * 1500 + 'px) rotateY(' + -side * 24 + 'deg)';
-        c.style.zIndex = Math.round((1 - back) * 100); c.style.setProperty('--far', (back * 0.6).toFixed(3));
+        /* at rest the side screens sit just past the front one, so only their edge shows */
+        c.style.transform = 'translateX(-50%) translate3d(' + Math.sign(side) * Math.pow(Math.abs(side), 2.2) * (cw * 1.19 + 22) + 'px,0,' + -back * 1500 + 'px) rotateY(' + -side * 24 + 'deg)';
+        c.style.opacity = Math.max(0, Math.min(1, (0.72 - back) / 0.2)).toFixed(3);
+        c.style.zIndex = Math.round((1 - back) * 100); c.style.setProperty('--far', (back * 0.5).toFixed(3));
       });
     };
     var tick = function (now) {

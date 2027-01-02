@@ -440,13 +440,13 @@
 .steps4 > .signup-note{grid-column:1/-1;padding:0;background:none;box-shadow:none;text-align:center;color:var(--slate-700)}
 
 /* Screens that turn in a circle: the front one swings away to the back (Business) */
-.ring{overflow:hidden;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}
-.ring__stage{position:relative;--w:min(68%,900px);perspective:1600px}
-.ring__stage::before{content:"";display:block;width:var(--w);aspect-ratio:32/15;margin:clamp(36px,6vw,80px) auto 24px}
-.ring__card{position:absolute;left:50%;bottom:24px;width:var(--w);aspect-ratio:32/15;border-radius:14px;overflow:hidden;background:var(--white);box-shadow:0 0 0 1px var(--slate-200),0 30px 50px -30px rgba(10,22,40,.5);transform:translateX(-50%);will-change:transform}
+.ring{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ring__stage{position:relative;--w:86%;padding:20px 0 36px;perspective:1600px}
+.ring__stage::before{content:"";display:block;width:var(--w);aspect-ratio:32/15;margin:0 auto}
+.ring__card{position:absolute;left:50%;bottom:36px;width:var(--w);aspect-ratio:32/15;border-radius:14px;overflow:hidden;background:var(--white);box-shadow:0 0 0 1px var(--slate-200),0 30px 50px -30px rgba(10,22,40,.5);transform:translateX(-50%);will-change:transform}
 .ring__card:not(:first-child){visibility:hidden}.ring.is-live .ring__card{visibility:visible}
 .ring__card::after{content:"";position:absolute;inset:0;background:var(--white);opacity:var(--far,0)}
 .ring__card img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:left top}
 .ring__bar{display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.8125rem;color:var(--slate-500)}
 .ring__bar button{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--slate-500);cursor:pointer}.ring__bar button:hover{color:var(--navy-800)}.ring__bar svg{width:20px;height:20px;fill:currentColor}
-@media (max-width:760px){.ring__stage{--w:84%}.ring__stage::before,.ring__card{aspect-ratio:4/3}.ring__stage::before{margin-bottom:24px}.ring__card{bottom:24px;border-radius:10px}}
+@media (max-width:760px){.ring{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}.ring__stage{--w:92%}.ring__stage::before,.ring__card{aspect-ratio:4/3}.ring__card{border-radius:10px}}
