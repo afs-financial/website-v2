@@ -450,3 +450,4 @@
 .ring__bar{display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.8125rem;color:var(--slate-500)}
 .ring__bar button{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--slate-500);cursor:pointer}.ring__bar button:hover{color:var(--navy-800)}.ring__bar svg{width:20px;height:20px;fill:currentColor}
 @media (max-width:760px){.ring{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}.ring__stage{--w:92%}.ring__stage::before,.ring__card{aspect-ratio:4/3}.ring__card{border-radius:10px}}
+.closer--btns{padding-block:clamp(2.5rem,5vw,4rem)}.closer--btns :is(.btn-row,.closer__cta,.hero__cta){margin-top:0}
