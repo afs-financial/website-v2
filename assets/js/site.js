@@ -911,6 +911,16 @@
     root.ringAt = function (t) { paused = true; clock = t; draw(t); };
   });
 
+  /* A link to a tab, such as auto-balance/#tab-business, opens that tab. Waits a
+     moment so it runs after the tabs are wired up and the page has settled. */
+  var openLinkedTab = function () {
+    var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!t || !t.classList.contains('ftab')) { return; }
+    t.click(); t.scrollIntoView({ block: 'start', behavior: 'instant' });
+  };
+  window.addEventListener('hashchange', function () { window.setTimeout(openLinkedTab, 60); });
+  window.addEventListener('load', function () { window.setTimeout(openLinkedTab, 60); });
+
   /* ------------------------------------------------------------------- Booking */
   if (BOOKING_URL) {
     document.querySelectorAll('[data-book]').forEach(function (a) {

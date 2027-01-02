@@ -457,3 +457,4 @@
 @media (max-width:640px){.ptable th .indev{display:table;margin:.2rem 0 0;padding:0 .35rem;font-size:.6875rem}}
 .gets th[scope=rowgroup] a{font:inherit;color:var(--navy-800);text-decoration:underline;text-decoration-color:var(--blue-300);text-decoration-thickness:2px;text-underline-offset:4px}.gets th[scope=rowgroup] a:hover{color:#1F66B8}
 .ab-who .ftabs{grid-template-columns:repeat(3,minmax(0,1fr))}.ab-who .fpanel .textlink{color:var(--blue-300)}.ab-who .fpanel .textlink:hover{color:var(--white)}
+.ab-who .ftab{scroll-margin-top:calc(var(--nav-h) + 1.5rem)}
