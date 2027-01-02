@@ -860,22 +860,6 @@
     });
   });
 
-  /* Features table: each section opens and closes. All open to begin with. */
-  document.querySelectorAll('.gets--fold').forEach(function (table) {
-    var groups = Array.prototype.slice.call(table.tBodies), all = table.parentNode.querySelector('[data-fold-all]');
-    var isOpen = function (g) { return !g.classList.contains('is-closed'); };
-    var label = function () { if (all) { all.textContent = groups.some(isOpen) ? 'Close all' : 'Open all'; } };
-    var set = function (g, open) { g.classList.toggle('is-closed', !open); g.querySelector('.fold').setAttribute('aria-expanded', open); };
-    groups.forEach(function (g) {
-      var th = g.querySelector('[scope=rowgroup]'), b = document.createElement('button');
-      b.type = 'button'; b.className = 'fold';
-      while (th.firstChild) { b.appendChild(th.firstChild); }
-      th.appendChild(b); set(g, true);
-      b.addEventListener('click', function () { set(g, !isOpen(g)); label(); });
-    });
-    if (all) { all.hidden = false; all.addEventListener('click', function () { var open = !groups.some(isOpen); groups.forEach(function (g) { set(g, open); }); label(); }); }
-  });
-
   /* ------------------------------------------------------------------- Booking */
   if (BOOKING_URL) {
     document.querySelectorAll('[data-book]').forEach(function (a) {
